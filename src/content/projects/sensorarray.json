@@ -1,7 +1,7 @@
 {
   "id": "sensorarray",
   "title": "Peripheral Breakout Board",
-  "summary": "This board brings an ESP32, a motor driver, servo connections, and motion sensing into one place. I designed the schematic and four-layer PCB around the practical question of how to power and connect all of those pieces. While the original project the board was intended for was scrapped (an educational toy car), the utility of this right here has been endless. I can't count how many times I've used it to quickly hook up a servo or a couple motors - for sure more than I expected.",
+  "summary": "Built a four-layer ESP32 peripheral board and reused it to connect motors and servos across prototypes.",
   "tags": [
     "Embedded",
     "PCB Design",
@@ -15,22 +15,40 @@
     {
       "src": "/peripheral-breakout-board.png",
       "alt": "Assembled peripheral breakout board with motor driver, ESP32 sockets, and peripheral connectors",
-      "caption": "Ready to plug in"
+      "caption": "Assembled board with motor driver, ESP32 sockets, and peripheral connectors."
     },
     {
       "src": "/peripheral-board-connected.png",
       "alt": "Peripheral breakout board connected to an ESP32 and peripheral wiring, with lighting enhanced and background clutter removed",
-      "caption": "All hooked up"
+      "caption": "Board connected to an ESP32 and peripheral wiring."
     },
     {
       "src": "/rumble1.png",
-      "caption": "Behind the traces"
+      "caption": "PCB layout showing component placement and routing."
+    },
+    {
+      "src": "/rift-rumble-v2-concept-render.png",
+      "alt": "RIFT RUMBLE V2 concept 3D render with ESP32 integrated directly on the board",
+      "caption": "RIFT RUMBLE V2 concept 3D render: ESP32 integrated directly on the board; not fabricated."
+    },
+    {
+      "src": "/rift-rumble-v2-concept-layout.png",
+      "alt": "RIFT RUMBLE V2 concept PCB layout with ESP32 integrated directly on the board",
+      "caption": "RIFT RUMBLE V2 concept PCB layout: ESP32 integrated directly on the board; not fabricated."
     }
   ],
   "paragraphs": [
-    "This board brings an ESP32, a motor driver, servo connections, and motion sensing into one place. I designed the schematic and four-layer PCB around the practical question of how to power and connect all of those pieces. While the original project the board was intended for was scrapped (an educational toy car), the utility of this right here has been endless. I can't count how many times I've used it to quickly hook up a servo or a couple motors - for sure more than I expected."
+    "Built a four-layer ESP32 peripheral board and reused it to connect motors and servos across prototypes.",
+    "Took the board from schematic and four-layer layout to an assembled platform connected to control and peripheral hardware.",
+    "Assembled the board and connected its control and peripheral hardware.",
+    "Reused the board to hook up servos and motors across subsequent prototypes."
   ],
-  "outcome": "Giving motors and sensors a board of their own.",
+  "outcome": "Took the board from schematic and four-layer layout to an assembled platform connected to control and peripheral hardware.",
   "category": "Electronics",
-  "order": 7
+  "order": 5,
+  "highlights": [
+    "Assembled the board and connected its control and peripheral hardware.",
+    "Reused the board to hook up servos and motors across subsequent prototypes."
+  ],
+  "stage": "Assembled & reused"
 }

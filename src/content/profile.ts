@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'Kunal Kaushik',
+  name: 'kunal kaushik',
   // Portrait framing is controlled in index.css.
   portrait: '/portrait-chest-up.jpg' as string,
   // Add a sentence about hobbies or life outside engineering here.
@@ -10,9 +10,9 @@ export const profile = {
     author: 'Walter Isaacson',
   },
   song: {
-    title: 'Memory Box',
-    artist: 'Peter Cat Recording Co.',
-    href: 'https://open.spotify.com/track/6C5xm2roWdAIda9WJmu1jG',
+    title: 'Where Is Gone?',
+    artist: 'Fontaines D.C., ROSALÍA',
+    href: 'https://open.spotify.com/track/79qjt8xBRaIZfBzthXsI4D',
   } as { title: string; artist: string; href: string },
   headline: 'Electrical engineering & robotics',
   intro:
@@ -44,8 +44,8 @@ export const profile = {
     emailHref:
       'https://mail.google.com/mail/?view=cm&fs=1&to=kunalkaushik537%40gmail.com&su=Hello%20from%20your%20portfolio',
     github: 'https://github.com/kunalk537',
+    twitter: 'https://x.com/kunalsk_',
     linkedin: 'https://www.linkedin.com/in/kunalkaushik537',
-    resume: '/Kunal-Kaushik-Electrical-Engineering-Resume.pdf',
   },
 } as const
 

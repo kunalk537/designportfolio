@@ -1,7 +1,7 @@
 {
   "id": "nova",
   "title": "Self-balancing humanoid",
-  "summary": "This project actually started out as a tutoring gig, when my old teacher asked me to help her student with reading and writing. I caught a glimpse of his dad's garage during a session, and found an exciting opportunity to work on humanoids. I worked on a custom gearbox for the wheeled base, designing 3D-printed components for the frame to merge with aluminum inserts. I also was solely responsible for electronics, soldering a perfboard with a Raspberry Pi, IMU, and CAN hat with connectors for multiple motor drivers + quadrature encoders (hint: the price of those is the inspiration for my newest project).",
+  "summary": "Demonstrated repeatable balancing on a single-wheel inverted-pendulum prototype.",
   "tags": [
     "Motor Control",
     "Sensor Fusion",
@@ -17,23 +17,37 @@
     {
       "alt": "Self-balancing humanoid demonstration",
       "type": "video",
-      "src": "/NovaHumanoidFinal.mp4",
-      "caption": "Finding its balance"
-    },
-    {
-      "src": "/nova1.png",
-      "caption": "Reaction wheels"
+      "src": "/nova-humanoid.mp4",
+      "caption": "Humanoid prototype demonstrating balance; my work covered the electronics and gearbox.",
+      "poster": "/nova-humanoid-poster.jpg"
     },
     {
       "src": "/nova-gearbox-studio.png",
-      "caption": "Inside the gearbox",
+      "caption": "Custom gearbox combining printed components and aluminum inserts.",
       "alt": "Inside the custom gearbox, with lighting enhanced"
+    },
+    {
+      "src": "/nova1.png",
+      "caption": "Reaction-wheel assembly on the humanoid prototype."
     }
   ],
   "paragraphs": [
-    "This project actually started out as a tutoring gig, when my old teacher asked me to help her student with reading and writing. I caught a glimpse of his dad's garage during a session, and found an exciting opportunity to work on humanoids. I worked on a custom gearbox for the wheeled base, designing 3D-printed components for the frame to merge with aluminum inserts. I also was solely responsible for electronics, soldering a perfboard with a Raspberry Pi, IMU, and CAN hat with connectors for multiple motor drivers + quadrature encoders (hint: the price of those is the inspiration for my newest project)."
+    "Demonstrated repeatable balancing on a single-wheel inverted-pendulum prototype.",
+    "Brought up the power, sensing, and CAN-connected motor electronics supporting the balancing demonstration.",
+    "Selected ODrive S1 controllers and quadrature encoders; configured Raspberry Pi-to-ODrive CAN communication.",
+    "Built a 6:1 gearbox, custom encoder mount, sensor-interconnect perfboard, and wiring harnesses.",
+    "Diagnosed and corrected buck-converter output with a multimeter, restoring Raspberry Pi operation from a 24 V battery.",
+    "Sustained balance duration was limited by reaction-wheel saturation."
   ],
-  "outcome": "Teaching a robot to stay on its feet.",
+  "outcome": "Brought up the power, sensing, and CAN-connected motor electronics supporting the balancing demonstration.",
   "category": "Robotics",
-  "order": 4
+  "order": 2,
+  "highlights": [
+    "Selected ODrive S1 controllers and quadrature encoders; configured Raspberry Pi-to-ODrive CAN communication.",
+    "Built a 6:1 gearbox, custom encoder mount, sensor-interconnect perfboard, and wiring harnesses.",
+    "Diagnosed and corrected buck-converter output with a multimeter, restoring Raspberry Pi operation from a 24 V battery.",
+    "Sustained balance duration was limited by reaction-wheel saturation."
+  ],
+  "context": "Nova Robotics LLC · Hardware Engineer · Jan–Jul 2025",
+  "stage": "Balance demonstrated"
 }

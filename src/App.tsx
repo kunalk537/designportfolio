@@ -1,283 +1,248 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties } from 'react'
+import { flushSync } from 'react-dom'
 import { profile } from './content/profile'
+import searchMetadata from './content/search-metadata.json'
 import { projects, type MediaInput, type Project } from './content/projects'
+import './notebook.css'
 
-function Handwriting({ children }: { children: string }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
-    const node = ref.current
-    if (!node) return
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        node.classList.add('is-written')
-        observer.disconnect()
-      }
-    }, { threshold: 0.6 })
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-  return <span ref={ref} className="handwriting" aria-label={children}>{children.split(/(\s+)/).map((word, wordIndex, words) => <span className="written-word" key={wordIndex} aria-hidden="true">{Array.from(word).map((letter, letterIndex) => <span className="written-letter" key={letterIndex} style={{ '--letter-delay': `${(words.slice(0, wordIndex).join('').length + letterIndex) * 38}ms` } as CSSProperties}>{letter}</span>)}</span>)}</span>
+function HeadingReveal({ children }: { children: string; variant?: 'name' | 'title' }) {
+  return <span className="heading-reveal">{children.split(/(\s+)/).map((part, index) => /\s+/.test(part) ? part : <span className="arrival-word" key={index} style={{ '--arrival': ((index * 47 + 29) % 170) + 'ms' } as CSSProperties}>{part}</span>)}</span>
+}
+
+const displayImage = (src: string) => /\.(png|jpe?g)$/i.test(src) ? src.replace(/^\//, '/optimized/').replace(/\.(png|jpe?g)$/i, '.webp') : src
+
+const imageDrawings = [
+    { src: '/wireframe-mechanical-source.png', width: 1024, height: 945, viewBox: '20 0 440 400' },
+    { src: '/wireframe-mechanical-source.png', width: 1024, height: 945, viewBox: '700 5 315 440' },
+    { src: '/wireframe-mechanical-source.png', width: 1024, height: 945, viewBox: '425 675 280 265' },
+    { src: '/wireframe-pcb-source.png', width: 1024, height: 687, viewBox: '0 20 340 630' },
+    { src: '/wireframe-pcb-source.png', width: 1024, height: 687, viewBox: '690 20 330 660' },
+]
+
+const equations = ['F = ma', 'V = IR', 'τ = Iα', '∇ · B = 0', 'E = ½mv²', 'P = IV', 'Q = CV', 'v = fλ', 'p = mv', 'ω = 2πf', 'E = mc²', 'PV = nRT', 'f = 1/T', 'a² + b² = c²', 'ΔV = IR', 'W = Fd']
+
+function Equation({ index, className = '' }: { index: number; className?: string }) {
+  return <span className={`equation ${className}`} aria-hidden="true" style={{ '--equation-phase': `${-(index * 1.37 + 3)}s`, '--equation-x': `${3 + (index * 37) % 86}%`, '--equation-y': `${4 + (index * 29) % 91}%` } as CSSProperties}>
+    {equations[index % equations.length].split(' ').map((token, part) => <span className="equation-token" key={part} style={{ '--token': part } as CSSProperties}>{token}</span>)}
+  </span>
+}
+
+function BackgroundDrawings() {
+  return <div className="engineering-background" aria-hidden="true">
+    <svg className="wireframe-defs" width="0" height="0" focusable="false"><defs><filter id="wireframe-ink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.46  0 0 0 0 0.325  0 0 0 0 0.65  4 -8 4 0 0" /></filter></defs></svg>
+    {imageDrawings.map((drawing, index) => <svg className={`drawing-image drawing-image-${index + 1}`} key={drawing.viewBox} viewBox={drawing.viewBox} overflow="hidden" focusable="false"><image href={drawing.src} x="0" y="0" width={drawing.width} height={drawing.height} filter="url(#wireframe-ink)" /></svg>)}
+    {Array.from({ length: equations.length }, (_, index) => <Equation key={index} index={index} className="equation-scattered" />)}
+  </div>
 }
 
 function normalize(item: MediaInput) {
   const media = typeof item === 'string' ? { src: item } : item
-  return { ...media, video: media.type === 'video' || /\.(mp4|webm|mov|m4v|ogg|ogv)(\?.*)?$/i.test(media.src) }
+  return { ...media, src: displayImage(media.src), poster: 'poster' in media && media.poster ? displayImage(media.poster) : undefined, video: media.type === 'video' || /\.(mp4|webm)$/i.test(media.src) }
 }
 
-function QuietVideo({ src, poster, label, active, onRatio }: { src: string; poster?: string; label: string; active: boolean; onRatio: (value: number) => void }) {
+function VideoPreview({ src, poster, label }: { src: string; poster?: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null)
-  const [playing, setPlaying] = useState(false)
+  const userPaused = useRef(false)
   useEffect(() => {
     const video = ref.current
     if (!video) return
-    if (active) video.play().catch(() => {})
-    else video.pause()
-  }, [active])
-  return <button type="button" className={`quiet-video ${playing ? 'is-playing' : ''}`} aria-label={`${playing ? 'Pause' : 'Play'} ${label}`} onClick={() => {
-    const video = ref.current
-    if (!video) return
-    if (video.paused) video.play().catch(() => {})
-    else video.pause()
-  }}>
-    <video ref={ref} src={src} poster={poster} muted loop playsInline preload={active ? 'auto' : 'metadata'} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onLoadedMetadata={event => onRatio(event.currentTarget.videoWidth / event.currentTarget.videoHeight)} />
-    <span className="video-toggle" aria-hidden="true">{playing ? 'Ⅱ pause' : '▶ play'}</span>
-  </button>
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !userPaused.current) video.play().catch(() => {})
+      else video.pause()
+    }, { threshold: 0.55 })
+    observer.observe(video)
+    return () => { observer.disconnect(); video.pause() }
+  }, [src])
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline controls controlsList="nofullscreen" preload="metadata" aria-label={label} onPointerDown={() => { userPaused.current = true }} />
 }
 
-function Carousel({ items, title, active }: { items: MediaInput[]; title: string; active: boolean }) {
+function Gallery({ project }: { project: Project }) {
   const [index, setIndex] = useState(0)
-  const [ratios, setRatios] = useState<Record<string, number>>({})
-  const [width, setWidth] = useState(400)
-  const [zoomOpen, setZoomOpen] = useState(false)
-  const container = useRef<HTMLDivElement>(null)
-  const dialog = useRef<HTMLDialogElement>(null)
-  const previousOverflow = useRef('')
-  const zoomOpener = useRef<HTMLElement | null>(null)
-  const touchStart = useRef<{ x: number; y: number } | null>(null)
-  const swiped = useRef(false)
-  const media = normalize(items[index])
-  const ratio = ratios[media.src] ?? 4 / 3
-  const frameWidth = Math.min(width, 390 * ratio + 22)
-  const frameHeight = (frameWidth - 22) / ratio
-  const move = (direction: number) => setIndex(current => (current + direction + items.length) % items.length)
-  const openZoom = () => {
-    if (swiped.current) { swiped.current = false; return }
-    zoomOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    container.current?.querySelectorAll('video').forEach(video => video.pause())
-    previousOverflow.current = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    setZoomOpen(true)
-    dialog.current?.showModal()
-  }
-  const rememberRatio = (src: string, value: number) => {
-    if (value > 0) setRatios(current => current[src] === value ? current : { ...current, [src]: value })
-  }
-  useEffect(() => {
-    const node = container.current
-    const zoomDialog = dialog.current
-    if (!node) return
-    const resize = new ResizeObserver(entries => setWidth(entries[0].contentRect.width))
-    const preloaded: HTMLImageElement[] = []
-    resize.observe(node)
-    const preload = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return
-      items.forEach(item => {
-        const media = normalize(item)
-        // A poster can have a different crop from its video. Video metadata
-        // supplies the actual frame ratio instead.
-        const src = media.video ? undefined : media.src
-        if (!src) return
-        const image = new Image()
-        preloaded.push(image)
-        image.onload = () => rememberRatio(media.src, image.naturalWidth / image.naturalHeight)
-        image.src = src
-      })
-      preload.disconnect()
-    }, { rootMargin: '400px' })
-    preload.observe(node)
-    return () => {
-      resize.disconnect()
-      preload.disconnect()
-      preloaded.forEach(image => { image.onload = null })
-      if (zoomDialog?.open) document.body.style.overflow = previousOverflow.current
+  const [pending, setPending] = useState(false)
+  const request = useRef(0)
+  const desiredIndex = useRef(0)
+  const media = normalize(project.media[index])
+  const select = (value: number) => {
+    desiredIndex.current = value
+    const selection = ++request.current
+    if (value === index) { setPending(false); return }
+    const next = normalize(project.media[value])
+    const src = next.video ? next.poster : next.src
+    const commit = () => {
+      if (selection !== request.current) return
+      setIndex(value)
+      setPending(false)
     }
-  }, [items])
+    if (!src) { commit(); return }
+    setPending(true)
+    const image = new Image()
+    image.decoding = 'async'
+    image.onload = () => { image.decode().catch(() => {}).then(commit) }
+    image.onerror = commit
+    image.src = src
+  }
+  const move = (direction: number) => select((desiredIndex.current + direction + project.media.length) % project.media.length)
+  useEffect(() => () => { request.current++ }, [])
   useEffect(() => {
-    container.current?.querySelectorAll<HTMLVideoElement>('[aria-hidden="true"] video').forEach(video => video.pause())
-  }, [index])
-
-  const controls = (location: string): ReactNode => items.length > 1 && <div className="carousel-controls">
-    <button type="button" onClick={() => move(-1)} aria-label={`Previous ${location} image for ${title}`}>←</button>
-    <div className="carousel-dots">{items.map((_, dotIndex) => <button type="button" key={dotIndex} aria-label={`Show ${title} ${location} view ${dotIndex + 1}`} aria-pressed={index === dotIndex} onClick={() => setIndex(dotIndex)}><span aria-hidden="true" /></button>)}</div>
-    <span className="carousel-counter" aria-live="polite" aria-atomic="true">{index + 1} / {items.length}</span>
-    <button type="button" onClick={() => move(1)} aria-label={`Next ${location} image for ${title}`}>→</button>
-  </div>
-
-  return <div ref={container} className="carousel" role="region" aria-roledescription="carousel" aria-label={`${title} images`} tabIndex={items.length > 1 ? 0 : undefined}
-    onKeyDown={event => {
-      if (event.target !== event.currentTarget) return
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1) }
-    }}
-    onTouchStart={event => {
-      swiped.current = false
-      touchStart.current = (event.target as Element).closest('video, button:not(.zoom-trigger)') ? null : { x: event.touches[0].clientX, y: event.touches[0].clientY }
-    }}
-    onTouchEnd={event => {
-      if (touchStart.current === null) return
-      const difference = touchStart.current.x - event.changedTouches[0].clientX
-      const vertical = touchStart.current.y - event.changedTouches[0].clientY
-      if (Math.abs(difference) > 45 && Math.abs(difference) > Math.abs(vertical)) { swiped.current = true; move(difference > 0 ? 1 : -1) }
-      touchStart.current = null
-    }}>
-    <div className="photo-print" style={{ width: frameWidth }}>
-      <span className="photo-tape" aria-hidden="true" />
-      <div className="slide-window" style={{ height: frameHeight }}>
-        {items.map((item, slideIndex) => {
-          const slide = normalize(item)
-          return <div className={`carousel-slide ${slideIndex === index ? 'is-active' : ''}`} key={slide.src} aria-hidden={slideIndex !== index} inert={slideIndex !== index}>
-            {slide.video
-              ? <QuietVideo src={slide.src} poster={slide.poster} label={slide.alt ?? `${title} demonstration`} active={active && !zoomOpen && slideIndex === index} onRatio={value => rememberRatio(slide.src, value)} />
-              : <button type="button" className="zoom-trigger" onClick={openZoom} aria-label={`Zoom in on ${title}, view ${slideIndex + 1}`}><img src={slide.src} alt={slide.alt ?? `${title}, view ${slideIndex + 1}`} decoding="async" loading="lazy" onLoad={event => rememberRatio(slide.src, event.currentTarget.naturalWidth / event.currentTarget.naturalHeight)} /><span className="zoom-affordance" aria-hidden="true">⤢ click to zoom</span></button>}
-          </div>
-        })}
-      </div>
-      <p className="photo-caption">{media.caption ?? (media.video ? 'click video to pause / play' : `${title} — ${index + 1}`)}</p>
+    const next = normalize(project.media[(index + 1) % project.media.length])
+    const src = next.video ? next.poster : next.src
+    if (src) { const image = new Image(); image.decoding = 'async'; image.src = src }
+  }, [index, project])
+  const visual = () => media.video
+    ? <VideoPreview key={media.src} src={media.src} poster={media.poster} label={media.alt ?? `${project.title} demonstration`} />
+    : <img key={media.src} src={media.src} alt={media.alt ?? `${project.title}: ${media.caption ?? `view ${index + 1}`}`} loading="eager" decoding="async" />
+  const controls = <div className="gallery-controls"><span>{media.caption ?? project.title}</span><div><button type="button" onClick={() => move(-1)} aria-label={`Previous image for ${project.title}`}>←</button><span aria-live="polite">{index + 1} / {project.media.length}</span><button type="button" onClick={() => move(1)} aria-label={`Next image for ${project.title}`}>→</button></div></div>
+  return <div className={`gallery${pending ? ' is-pending' : ''}`} aria-busy={pending} onKeyDown={event => {
+    if ((event.target as Element).closest('video')) return
+    if (event.key === 'ArrowRight') { event.preventDefault(); move(1) }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) }
+  }}>
+    <div className={`media-frame ${media.video ? 'is-video' : ''}`}>
+      <div className="gallery-visual"><div className="gallery-slide media-transition" key={media.src}>{visual()}</div></div>
     </div>
-    {media.video && <button className="video-zoom" type="button" onClick={openZoom}>⤢ enlarge video</button>}
-    {controls('carousel')}
-    <dialog ref={dialog} className="zoom-dialog" style={{ '--media-ratio': ratio } as CSSProperties} aria-label={`${title} enlarged view`}
-      onClose={() => {
-        setZoomOpen(false)
-        dialog.current?.querySelectorAll('video').forEach(video => video.pause())
-        document.body.style.overflow = previousOverflow.current
-        const opener = zoomOpener.current
-        if (opener?.isConnected && !opener.closest('[inert]')) opener.focus({ preventScroll: true })
-        else container.current?.focus({ preventScroll: true })
-      }}
-      onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}
-      onKeyDown={event => {
-        if ((event.target as Element).closest('video')) return
-        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1) }
-      }}>
-      <div className="zoom-sheet">
-        <div className="zoom-header"><span>{title}</span><button type="button" onClick={() => dialog.current?.close()} aria-label="Close enlarged view">close ×</button></div>
-        <div className="zoom-window">{items.map((item, slideIndex) => {
-          const slide = normalize(item)
-          return <div className={`carousel-slide ${slideIndex === index ? 'is-active' : ''}`} key={slide.src} aria-hidden={slideIndex !== index} inert={slideIndex !== index}>
-            {slide.video ? <QuietVideo src={slide.src} poster={slide.poster} label={`${slide.alt ?? title}, enlarged`} active={zoomOpen && slideIndex === index} onRatio={value => rememberRatio(slide.src, value)} /> : <img src={slide.src} alt={slide.alt ?? title} decoding="async" loading="lazy" />}
-          </div>
-        })}</div>
-        {controls('enlarged')}
-      </div>
-    </dialog>
+    {controls}
+    <div className="thumbnails" aria-label={`${project.title} views`}>{project.media.map((item, mediaIndex) => {
+      const thumb = normalize(item)
+      return <button type="button" key={thumb.src} aria-label={`Show ${project.title} ${thumb.video ? 'video' : 'image'} ${mediaIndex + 1}`} aria-pressed={index === mediaIndex} onClick={() => select(mediaIndex)}>
+        {thumb.video ? <><img src={thumb.poster} alt="" loading="lazy" /><span className="play-icon" aria-hidden="true">▶</span></> : <img src={thumb.src} alt="" loading="lazy" />}
+      </button>
+    })}</div>
   </div>
+}
+
+function MaterialText({ children }: { children: string }) {
+  return <>{children.split(/(\s+)/).map((part, index) => /\s+/.test(part) ? part : <span className="arrival-word" key={index} style={{ '--arrival': ((index * 61 + children.length * 7) % 210) + 'ms' } as CSSProperties}>{part}</span>)}</>
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [expanded, setExpanded] = useState(false)
   const upcoming = project.status === 'coming-soon'
-  return <article className={`project-card ${upcoming ? 'is-upcoming' : ''} ${expanded ? 'is-expanded' : ''}`} aria-labelledby={`title-${project.id}`}>
-    <div className="project-kicker"><span className="project-number">{String(index + 1).padStart(2, '0')}</span><span>{project.category}</span>{upcoming && <span className="coming-soon">coming soon</span>}</div>
-    {upcoming ? <h3 id={`title-${project.id}`}><Handwriting>{project.title}</Handwriting></h3> : <>
-      <button className="project-toggle" type="button" aria-expanded={expanded} aria-controls={`details-${project.id}`} onClick={() => setExpanded(value => !value)}>
-        <span><h3 id={`title-${project.id}`}><Handwriting>{project.title}</Handwriting></h3><span className="project-teaser">{project.outcome ?? project.summary}</span></span>
-        <span className="project-open-hint">{expanded ? 'close notes −' : 'open notes +'}<span aria-hidden="true">↙</span></span>
-      </button>
-      <div className="project-reveal" id={`details-${project.id}`} inert={!expanded}>
-        <div className="project-reveal-inner"><div className="project-details">
-          <div className="project-copy"><p className="project-summary">{project.summary}</p>
-            {project.highlights?.length ? <ul className="highlights">{project.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul> : null}
-            {project.links?.length ? <div className="project-links">{project.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div> : null}
-          </div>
-          {project.media.length > 0 && <Carousel items={project.media} title={project.title} active={expanded} />}
-        </div></div>
+  const cover = project.media.length ? normalize(project.media[0]) : null
+  return <article className={`project-entry project-${project.id}${upcoming ? ' is-upcoming' : ''}`} id={`title-${project.id}`} aria-labelledby={`heading-${project.id}`}>
+    <a className="project-entry-link" href={`/projects/${project.id}/`}>
+      {upcoming ? <figure className="project-figure"><div className="entry-media coming-soon-preview"><span>coming soon</span></div></figure> : cover && <figure className="project-figure"><div className="entry-media"><img className="cover-image" src={cover.video ? cover.poster : cover.src} alt={cover.alt ?? project.title} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /><span className="entry-link-label" aria-hidden="true">click here</span></div>{project.id === 'semiconductor' && <span className="publication-sticker">published</span>}</figure>}
+      <div className="entry-copy">
+        <h3 id={`heading-${project.id}`}>{project.title}</h3>
       </div>
-    </>}
+    </a>
+    <Equation index={index + 3} className="equation-project" />
   </article>
 }
 
-function ScrollCue() {
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const work = document.getElementById('work')
-    if (!work) return
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const bounds = work.getBoundingClientRect()
-      setVisible(bounds.top < window.innerHeight - 100 && bounds.bottom > window.innerHeight + 40)
-    }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
-    const resize = new ResizeObserver(schedule)
-    resize.observe(work)
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    schedule()
-    return () => {
-      cancelAnimationFrame(frame)
-      resize.disconnect()
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-    }
-  }, [])
-  return visible && <button type="button" className="scroll-cue" aria-label="Scroll down to see more projects" onClick={() => window.scrollBy({ top: window.innerHeight * .65, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
-    <svg viewBox="0 0 24 30" fill="none" aria-hidden="true"><path d="M12 4v21M5 18l7 7 7-7" /></svg>
-    <span>scroll</span>
-  </button>
+function SocialLinks() {
+  return <div className="social-links" aria-label="Contact and profiles">
+    <a className="icon-link" href={profile.links.emailHref} aria-label="Email kunal kaushik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m3 6 9 7 9-7" /></svg><span className="icon-tooltip" aria-hidden="true">Email</span></a>
+    <a className="icon-link" href={profile.links.github} target="_blank" rel="noreferrer" aria-label="kunal kaushik on GitHub"><svg viewBox="0 0 19 19" aria-hidden="true"><use href="/icons.svg#github-icon" /></svg><span className="icon-tooltip" aria-hidden="true">GitHub</span></a>
+    <a className="icon-link" href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="kunal kaushik on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 8A1.75 1.75 0 1 0 5.5 4.5 1.75 1.75 0 0 0 5.5 8ZM4 10h3v10H4zm5.5 0h2.9v1.4c.6-1 1.6-1.7 3.2-1.7 3.1 0 3.9 2 3.9 4.6V20h-3v-5c0-1.4-.1-2.6-1.7-2.6s-2.3 1-2.3 2.6v5h-3z" /></svg><span className="icon-tooltip" aria-hidden="true">LinkedIn</span></a>
+    <a className="icon-link" href={profile.links.twitter} target="_blank" rel="noreferrer" aria-label="kunal kaushik on X"><svg viewBox="0 0 19 19" aria-hidden="true"><use href="/icons.svg#x-icon" /></svg><span className="icon-tooltip" aria-hidden="true">X</span></a>
+  </div>
 }
 
-export default function App() {
+function ProjectPage({ project }: { project: Project }) {
+  const next = projects.find(item => item.order > project.order && item.status !== 'coming-soon')
+  return <main className="page project-page">
+    <BackgroundDrawings />
+    <nav className="project-nav" aria-label="Project navigation"><a href={`/#title-${project.id}`}>← Back to projects</a></nav>
+    <header className="project-page-header"><p className="eyebrow">{project.category} · {project.stage}</p><h1><HeadingReveal>{project.title}</HeadingReveal></h1><p className="project-page-summary"><MaterialText>{project.summary}</MaterialText></p></header>
+    <div className="project-expanded">
+      {project.media.length > 0 ? <Gallery project={project} /> : <aside className="evidence-note"><span className="eyebrow">Project record</span><p>{project.id === 'bldc' ? 'Schematic-stage design. Input range is a design target; fabricated hardware and measured controller performance are not yet claimed.' : 'Contact me to discuss the design decisions and testing.'}</p></aside>}
+      <div className="project-copy"><p className="eyebrow">{project.context ?? 'Independent engineering project'}</p><p className="contribution"><MaterialText>{project.outcome ?? ''}</MaterialText></p>
+      {project.highlights && <ul className="highlights">{project.highlights.map(item => <li key={item}><MaterialText>{item}</MaterialText></li>)}</ul>}<p className="tools">{project.tags.join(' · ')}</p>
+      {project.links?.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>
+    </div>
+    <nav className="project-nav bottom-nav" aria-label="More projects"><a href={`/#title-${project.id}`}>← All projects</a>{next && <a href={`/projects/${next.id}/`}>Next: {next.title} →</a>}</nav>
+  </main>
+}
+
+function ComingSoonPage({ project }: { project: Project }) {
+  return <main className="page project-page coming-soon-page">
+    <BackgroundDrawings />
+    <nav className="project-nav" aria-label="Project navigation"><a href={`/#title-${project.id}`}>← Back to projects</a></nav>
+    <div className="coming-soon-content"><h1>{project.title}</h1><p>coming soon</p><div className="coming-soon-mark" aria-hidden="true"><span /><span /><span /></div></div>
+  </main>
+}
+
+export default function App({ pathname = typeof window === 'undefined' ? '/' : window.location.pathname }: { pathname?: string } = {}) {
+  const [route, setRoute] = useState(pathname)
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const doc = document as Document & { startViewTransition?: (update: () => void) => { finished: Promise<void>; skipTransition: () => void } }
+    let active: { skipTransition: () => void } | undefined
+    const show = (url: URL, push: boolean) => {
+      active?.skipTransition()
+      const update = () => {
+        if (push) history.pushState(null, '', url.pathname + url.search + url.hash)
+        flushSync(() => setRoute(url.pathname))
+        const target = url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null
+        if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' })
+        else window.scrollTo({ top: 0, behavior: 'instant' })
+      }
+      if (doc.startViewTransition && !motion.matches) {
+        const transition = doc.startViewTransition(update)
+        active = transition
+        transition.finished.catch(() => {}).finally(() => { if (active === transition) active = undefined })
+      } else update()
+    }
+    const click = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return
+      const link = event.target.closest<HTMLAnchorElement>('a[href]')
+      if (!link || link.target || link.hasAttribute('download')) return
+      const url = new URL(link.href)
+      if (url.origin !== location.origin || url.pathname === location.pathname || !(url.pathname === '/' || /^\/projects\/[^/]+\/$/.test(url.pathname))) return
+      event.preventDefault(); show(url, true)
+    }
+    const back = () => show(new URL(location.href), false)
+    document.addEventListener('click', click); window.addEventListener('popstate', back)
+    return () => { active?.skipTransition(); document.removeEventListener('click', click); window.removeEventListener('popstate', back) }
+  }, [])
+  const published = projects.filter(project => project.status !== 'coming-soon')
+  const projectId = route.match(/^\/projects\/([^/]+)\/?$/)?.[1]
+  const selected = projects.find(project => project.id === projectId)
+  useEffect(() => {
+    const pages = searchMetadata as Record<string, { title: string; description: string; canonical: string; image: string; imageAlt: string; schema: unknown }>
+    const page = pages[route.endsWith('/') ? route : route + '/']
+    if (!page) { document.title = 'Page not found | kunal kaushik'; return }
+    document.title = 'kunal kaushik'
+    const updateMeta = (attribute: 'name' | 'property', key: string, content: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`)
+      if (!element) { element = document.createElement('meta'); element.setAttribute(attribute,key); document.head.appendChild(element) }
+      element.content = content
+    }
+    updateMeta('name','description',page.description)
+    for (const [key,value] of Object.entries({ 'og:title':page.title, 'og:description':page.description, 'og:url':page.canonical, 'og:image':page.image, 'og:image:alt':page.imageAlt })) updateMeta('property',key,value)
+    for (const [key,value] of Object.entries({ 'twitter:title':page.title, 'twitter:description':page.description, 'twitter:image':page.image, 'twitter:image:alt':page.imageAlt })) updateMeta('name',key,value)
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canonical) canonical.href = page.canonical
+    const schema = document.head.querySelector<HTMLScriptElement>('script[type="application/ld+json"]')
+    if (schema) schema.textContent = JSON.stringify(page.schema)
+  }, [selected, route])
+  if (selected) return selected.status === 'coming-soon' ? <ComingSoonPage key={selected.id} project={selected} /> : <ProjectPage key={selected.id} project={selected} />
+  if (route !== '/') return <main className="page project-page"><a href="/">← Back to projects</a><h1>Project not found</h1></main>
   return <>
-    <div className="notebook-binding" aria-hidden="true" />
     <a className="skip-link" href="#work">Skip to projects</a>
-    <main className="page">
+    <main className="page"><BackgroundDrawings />
+      <nav className="site-nav" aria-label="Main navigation">
+        <a className="wordmark" href="/" aria-label="kunal kaushik home">k<span>k</span></a>
+        <SocialLinks />
+      </nav>
       <header className="intro">
-        <div className="intro-main">
-          <h1><Handwriting>{profile.name}</Handwriting><svg className="name-underline" viewBox="0 0 400 15" fill="none" aria-hidden="true"><path d="M4 9C84 1 175 14 263 6S366 5 395 8M28 13C123 9 240 14 347 11" /></svg></h1>
-          <aside className="right-now" aria-label="Right now">
-            <h2>Right now <span aria-hidden="true">↘</span></h2>
-            <dl>
-              <div><dt>studying</dt><dd>Electrical engineering at UIUC</dd></div>
-              <div><dt>age</dt><dd>{profile.age} years old</dd></div>
-              <div className="current-book"><dt>current book</dt><dd>
-                <details className="book-details">
-                  <summary>{profile.book.title}<span className="book-toggle" aria-hidden="true">⌄</span><small>{profile.book.author}</small></summary>
-                  <div className="book-preview" aria-label={`${profile.book.title} by ${profile.book.author}`}>
-                    <div className="book-cover" aria-hidden="true"><span>{profile.book.title}</span><small>{profile.book.author}</small></div>
-                    <span className="book-note">currently reading<span aria-hidden="true"> ↙</span></span>
-                  </div>
-                </details>
-              </dd></div>
-              <div className="song"><dt><span className="music-motion" aria-hidden="true"><i /><i /><i /><i /></span>song of the day</dt><dd>{profile.song.title ? <>{profile.song.href ? <a href={profile.song.href} target="_blank" rel="noreferrer">{profile.song.title} ↗</a> : profile.song.title}<small>{profile.song.artist}</small></> : 'Taking recommendations'}</dd></div>
-            </dl>
-          </aside>
-          <nav className="contact-links" aria-label="Contact and profiles">
-            <a href={profile.links.emailHref}>email ↗</a>
-            <a href={profile.links.github} target="_blank" rel="noreferrer">github ↗</a>
-            <a href={profile.links.linkedin} target="_blank" rel="noreferrer">linkedin ↗</a>
-            <a href={profile.links.resume} target="_blank" rel="noreferrer">résumé ↗</a>
-          </nav>
+        <div className="intro-copy">
+          <h1 className="name-writing">{profile.name}</h1>
+          <ul className="intro-facts">
+            <li><strong>electrical engineering</strong> student at the <strong>university of illinois urbana-champaign</strong></li>
+            <li>building <strong>robots, embedded systems, and computer vision tools</strong></li>
+            <li>b.s. electrical engineering, <strong>computer science minor</strong> · {profile.education.period}</li>
+            <li><strong>venus traversal</strong> robots at the novel mobile robotics laboratory</li>
+            <li>reading <strong>{profile.book.title.toLowerCase()}</strong> by {profile.book.author.toLowerCase()}</li>
+          </ul>
         </div>
-        <figure className="portrait photo-print">
-          <span className="photo-tape" aria-hidden="true" />
-          {profile.portrait ? <img src={profile.portrait} alt="Kunal Kaushik" decoding="async" fetchPriority="high" /> : <div className="portrait-placeholder"><span className="portrait-initials" aria-hidden="true">kk.</span><span>portrait coming soon</span></div>}
-          <figcaption>{profile.name}</figcaption>
-        </figure>
+        <figure className="portrait"><img src={displayImage(profile.portrait)} alt={profile.name} fetchPriority="high" decoding="async" /></figure>
       </header>
-      <section id="work" aria-labelledby="work-heading">
-        <div className="section-heading"><h2 id="work-heading">Things I’ve been building</h2><svg className="doodle-arrow" viewBox="0 0 95 42" fill="none" aria-hidden="true"><path d="M4 7C31-4 60 0 65 17S54 34 57 27 77 19 90 35M78 34l13 3-1-13" /></svg></div>
-        <div className="project-list">
-          {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
-        </div>
+      <section id="work" aria-label="Projects">
+        <div className="project-list">{[...published, ...projects.filter(project => project.status === 'coming-soon')].map((project,index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
       </section>
-      <section className="contact" aria-labelledby="contact-heading"><span className="contact-star" aria-hidden="true">✳</span><div><h2 id="contact-heading">Let’s make something good.</h2><a href={profile.links.emailHref}>Say hello ↗</a></div></section>
-      <footer><p>{profile.name}, {new Date().getFullYear()}.</p><p>Plain text for agents at <a href="/ai/">/ai</a>, with <a href="/llms.txt">llms.txt</a> and <a href="/llms-full.txt">llms-full.txt</a>.</p></footer>
+      <footer><div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name}</span></div></footer>
     </main>
-    <ScrollCue />
   </>
 }
-
-
-
-

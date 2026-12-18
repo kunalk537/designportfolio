@@ -1,35 +1,175 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kunal Kaushik — Plain text</title><link rel="canonical" href="https://kunalsk.com/"><meta name="description" content="Plain-text portfolio of Kunal Kaushik, electrical engineering student at UIUC, with robotics, PCB, embedded systems, and computer vision projects."><style>body{margin:40px auto;padding:0 24px;max-width:850px;background:#faf8f0;color:#363933}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 monospace}a{color:inherit}</style></head><body><nav><a href="/">Portfolio</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></nav><pre># Kunal Kaushik
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kunal kaushik — Engineering Portfolio in Plain Text</title><link rel="canonical" href="https://kunalsk.com/"><meta name="description" content="Accessible plain-text overview of kunal kaushik's electrical engineering, embedded systems, PCB design, and robotics portfolio."><style>body{margin:40px auto;padding:0 24px;max-width:850px;background:#fbf6ee;color:#443b4b}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 monospace}a{color:#603575}</style></head><body><nav><a href="/">Portfolio</a> · <a href="/llms.txt">Project index</a> · <a href="/llms-full.txt">Complete descriptions</a></nav><h1>kunal kaushik — Engineering Portfolio</h1><p>Direct project sources:</p><ul><li><a href="/projects/nmbl/">NASA CANVAS</a></li><li><a href="/projects/nova/">Self-balancing humanoid</a></li><li><a href="/projects/riftrobotics/">FTC competition robot</a></li><li><a href="/projects/semiconductor/">Wafer alignment detection</a></li><li><a href="/projects/sensorarray/">Peripheral Breakout Board</a></li><li><a href="/projects/snosight/">Smart Ski Goggles</a></li><li><a href="/projects/ftc-concept/">FTC Concept Design</a></li></ul><pre># kunal kaushik
 
 Official portfolio: https://kunalsk.com/
 
-I'm Kunal, an electrical engineering student at the University of Illinois Urbana-Champaign. I build robots, embedded systems, and computer vision tools.
+Electrical engineering student at the University of Illinois Urbana-Champaign (UIUC), with a minor in computer science. Builds custom PCBs, embedded electronics, and robotic systems. Seeking jobs in electrical hardware, embedded systems, and robotics.
 
-Age: 18
 Education: B.S. Electrical Engineering, Minor in Computer Science, University of Illinois Urbana-Champaign (2026 — 2029)
-Interests: Embedded, Controls, Sensing, Mechatronics
-Current book: Steve Jobs — Walter Isaacson
-Song of the day: Memory Box — Peter Cat Recording Co.
-Listen: https://open.spotify.com/track/6C5xm2roWdAIda9WJmu1jG
 Email: kunalkaushik537@gmail.com
-GitHub: https://github.com/kunalk537
 LinkedIn: https://www.linkedin.com/in/kunalkaushik537
-Resume: https://kunalsk.com/Kunal-Kaushik-Electrical-Engineering-Resume.pdf
+GitHub: https://github.com/kunalk537
 
-## Projects
+## Published engineering projects
 
-- Formula SAE accumulator electronics [Coming soon]: More on this work soon.
-- Propeller-driven Venus traversal robot [Coming soon]: More on this work soon.
-- Open-source BLDC motor driver [Coming soon]: More on this work soon.
-- Self-balancing humanoid: This project actually started out as a tutoring gig, when my old teacher asked me to help her student with reading and writing. I caught a glimpse of his dad's garage during a session, and found an exciting opportunity to work on humanoids. I worked on a custom gearbox for the wheeled base, designing 3D-printed components for the frame to merge with aluminum inserts. I also was solely responsible for electronics, soldering a perfboard with a Raspberry Pi, IMU, and CAN hat with connectors for multiple motor drivers + quadrature encoders (hint: the price of those is the inspiration for my newest project). Teaching a robot to stay on its feet.
-- FTC competition robot: This is the project where I can confidently say that I know how every single bit of hardware works, down to each screw and trace. I can't count the number of times I had to disassemble the linear slides or differential virtual four bar in the quest for optimization. But of course, there were plenty of electrical complications as well, from the installation of a servo power module to prevent voltage droop and the resoldering of a battery connector to recover the $300 REV Control Hub. Despite the hardware challenge, it was the leadership trials that took the cake; leading 7 people with different strengths, backgrounds, and personalities all while trying to develop a culture on the fly was certainly a novel experience. A robot, a team, and a lot of moving parts.
-- Smart Ski Goggles: My friend and I spotted a pair of AR ski goggles on Shark Tank, and were excited to order them until we saw the price tag of $350. We set about making our own version, which could either be in a custom 3D-printed format or retrofitted into any pair of goggles (which we almost immediately realized was a better idea). The difficulty came with the harsh environment the electronics would be subjected to and the small form factor. The AR effect was created with an OLED screen and a laminate on the goggles themselves, all powered by a custom PCB I slaved away for hours to create, and spent even more hours trying to fix. Trying to fit a little more into a pair of ski goggles.
-- Peripheral Breakout Board: This board brings an ESP32, a motor driver, servo connections, and motion sensing into one place. I designed the schematic and four-layer PCB around the practical question of how to power and connect all of those pieces. While the original project the board was intended for was scrapped (an educational toy car), the utility of this right here has been endless. I can't count how many times I've used it to quickly hook up a servo or a couple motors - for sure more than I expected. Giving motors and sensors a board of their own.
-- Wafer alignment detection: I explored whether computer vision could spot misalignment in semiconductor wafer images. That meant collecting and labeling 560 microscope images, working around an uneven dataset, and training a YOLOv9 model. The model reached a reported F1 score of 0.95 on the project dataset, but only after over 30 different iterations with over 6000 total epochs of training. For a problem that is on such a microscopic scale, getting it this accurate required a whole lot of persistence. It was worth it though - just imagine how useful this could be. Looking for tiny mistakes through a microscope.
+### NASA CANVAS
 
-## More information
+Canonical source: https://kunalsk.com/projects/nmbl/
+Category: Robotics
+Stage: Traversal demonstrated
+Role and organization: Novel Mobile Robotics Laboratory · Undergraduate Researcher, NASA CANVAS · Aug 2026–present
 
-- https://kunalsk.com/ai/: plain-text portfolio overview
-- https://kunalsk.com/llms-full.txt: full project descriptions and media paths
+A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback.
 
-Coming-soon entries are placeholders. They do not claim completed work or measured results. Project metrics are self-reported by the portfolio owner.
+My contribution: Cut structural mass from about 540 g to 160 g with a wireframe chassis and lightweight motor mounts.
+
+- Derived motor activation sequences and validated two- and four-beat rolling in simulation, reducing motor count from 12 to 8.
+- Bench-tested motor–propeller pairs; selected a pair producing 19 g thrust at 1.58 A.
+- Integrated ESP32-C3, BNO085 IMU, four dual-channel Motoron drivers, and a custom wiring harness; developed motor-control firmware and calibrated the IMU.
+
+Technologies: ESP32, Motor Control, I2C, Prototyping
+
+Evidence and media:
+- https://kunalsk.com/canvas-prototype.png — Assembled CANVAS prototype with onboard propulsion and electronics.
+- https://kunalsk.com/canvas-assembly.png — CAD assembly showing the shell and propulsor arrangement.
+- https://kunalsk.com/canvas-section.png — Section view of the shell, internal supports, and mounting features.
+- https://kunalsk.com/canvas-demo-1.mp4 — Prototype testing — demonstration 1.
+- https://kunalsk.com/canvas-demo-2.mp4 — Prototype testing — demonstration 2.
+
+### Self-balancing humanoid
+
+Canonical source: https://kunalsk.com/projects/nova/
+Category: Robotics
+Stage: Balance demonstrated
+Role and organization: Nova Robotics LLC · Hardware Engineer · Jan–Jul 2025
+
+Demonstrated repeatable balancing on a single-wheel inverted-pendulum prototype.
+
+My contribution: Brought up the power, sensing, and CAN-connected motor electronics supporting the balancing demonstration.
+
+- Selected ODrive S1 controllers and quadrature encoders; configured Raspberry Pi-to-ODrive CAN communication.
+- Built a 6:1 gearbox, custom encoder mount, sensor-interconnect perfboard, and wiring harnesses.
+- Diagnosed and corrected buck-converter output with a multimeter, restoring Raspberry Pi operation from a 24 V battery.
+- Sustained balance duration was limited by reaction-wheel saturation.
+
+Technologies: Motor Control, Sensor Fusion, Raspberry Pi, CAN, Python, Soldering, Crimping, 3D Printing, CAD
+
+Evidence and media:
+- https://kunalsk.com/nova-humanoid.mp4 — Humanoid prototype demonstrating balance; my work covered the electronics and gearbox.
+- https://kunalsk.com/nova-gearbox-studio.png — Custom gearbox combining printed components and aluminum inserts.
+- https://kunalsk.com/nova1.png — Reaction-wheel assembly on the humanoid prototype.
+
+### FTC competition robot
+
+Canonical source: https://kunalsk.com/projects/riftrobotics/
+Category: Robotics
+Stage: Robot demonstrated
+Role and organization: FTC · Project Lead · Jun 2024–Nov 2025
+
+Integrated 7 motors and 12 servos; restored a failed Control Hub and addressed servo voltage droop.
+
+My contribution: Recovered the Control Hub by isolating and resoldering a faulty battery connector; integrated servo power support for simultaneous subsystem operation.
+
+- Led seven teammates through hardware design and build; integrated color sensing and vision for game-element alignment.
+- Used voltage and current measurements to troubleshoot electrical faults and built custom wiring harnesses.
+- Designed spring-retracted cable routing to prevent snagging through full three-stage slide extension.
+
+Technologies: DFM, Team Leadership, 3D Design, Wiring, Java, C/C++, Soldering
+
+Evidence and media:
+- https://kunalsk.com/rift3.mp4 — Competition robot in operation.
+- https://kunalsk.com/riftresume.png — Full assembly: intake, linear slides, and mecanum chassis.
+- https://kunalsk.com/ftc-team.png — Teammates at a FIRST event.
+- https://kunalsk.com/rift1.png — Robot hardware and internal assembly.
+- https://kunalsk.com/rift2.png — Intake mechanism.
+
+### Wafer alignment detection
+
+Canonical source: https://kunalsk.com/projects/semiconductor/
+Category: Computer vision
+Stage: Accepted for publication
+
+My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.
+
+My contribution: I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.
+
+- Worked with an uneven image dataset and evaluated precision and recall alongside training losses.
+
+Technologies: Computer Vision, Dataset Creation, Model Training, Performance Metric Analysis
+
+Evidence and media:
+- https://kunalsk.com/semiconductor3.jpg — Microscope image used to investigate wafer alignment.
+- https://kunalsk.com/semiconductor1.jpg — Microscope images collected for the training dataset.
+- https://kunalsk.com/semiconductor2.png — Model evaluation results on the project dataset.
+- https://kunalsk.com/wafer-training-log.png — Training log: losses, precision, recall, and validation metrics.
+
+### Peripheral Breakout Board
+
+Canonical source: https://kunalsk.com/projects/sensorarray/
+Category: Electronics
+Stage: Assembled &amp; reused
+
+Built a four-layer ESP32 peripheral board and reused it to connect motors and servos across prototypes.
+
+My contribution: Took the board from schematic and four-layer layout to an assembled platform connected to control and peripheral hardware.
+
+- Assembled the board and connected its control and peripheral hardware.
+- Reused the board to hook up servos and motors across subsequent prototypes.
+
+Technologies: Embedded, PCB Design, Motor Control, I2C, C/C++, Soldering, 4-layer
+
+Evidence and media:
+- https://kunalsk.com/peripheral-breakout-board.png — Assembled board with motor driver, ESP32 sockets, and peripheral connectors.
+- https://kunalsk.com/peripheral-board-connected.png — Board connected to an ESP32 and peripheral wiring.
+- https://kunalsk.com/rumble1.png — PCB layout showing component placement and routing.
+- https://kunalsk.com/rift-rumble-v2-concept-render.png — RIFT RUMBLE V2 concept 3D render: ESP32 integrated directly on the board; not fabricated.
+- https://kunalsk.com/rift-rumble-v2-concept-layout.png — RIFT RUMBLE V2 concept PCB layout: ESP32 integrated directly on the board; not fabricated.
+
+### Smart Ski Goggles
+
+Canonical source: https://kunalsk.com/projects/snosight/
+Category: Electronics
+Stage: Prototype assembled
+
+Built a retrofit ski-goggle display with a custom PCB, OLED, and reflective laminate.
+
+My contribution: Designed and debugged the PCB powering the OLED and co-developed the reflected optical display in an assembled goggle prototype.
+
+- Moved from a custom 3D-printed goggle design to a retrofit assembly.
+- Packaged the display and electronics within the goggles’ limited space for outdoor use.
+
+Technologies: Embedded, PCB Design, Smartphone Integration, I2C, C/C++, Soldering
+
+Evidence and media:
+- https://kunalsk.com/snosight-headshot-wide.jpg — Wearing the assembled ski-goggle prototype outdoors.
+- https://kunalsk.com/snosight-goggles.jpg — OLED display and electronics integrated with the goggles.
+- https://kunalsk.com/snosight3d.png — Assembled custom electronics board.
+
+### FTC Concept Design
+
+Canonical source: https://kunalsk.com/projects/ftc-concept/
+Category: Robotics
+Stage: Concept design
+Role and organization: FIRST Tech Challenge · Mechanical concept
+
+A CAD concept for an FTC robot, integrating a mecanum drivetrain, front roller intake, and a rotating upper mechanism.
+
+My contribution: Developed a full robot CAD assembly to explore subsystem packaging and mechanical integration before fabrication.
+
+- Packaged a front roller intake and elevated rotating mechanism within the chassis.
+- Designed pocketed structural plates and linkage supports around the drivetrain and upper assembly.
+- Explored the complete assembly and individual mechanisms in CAD; this project documents the concept stage.
+
+Technologies: Mechanical Design, CAD, Mechanism Design, Packaging
+
+Evidence and media:
+- https://kunalsk.com/ftc-concept-assembly.png — Complete robot concept with mecanum chassis, front intake, and upper mechanism.
+- https://kunalsk.com/ftc-concept-mechanism.png — Detail of the upper wheel mechanism and supporting linkages.
+- https://kunalsk.com/ftc-concept-turret.png — Upper mechanism mounted on its rotating base.
+- https://kunalsk.com/ftc-concept-chassis.png — Chassis detail showing the drivetrain and pocketed side plates.
+
+## Documentation coming soon
+
+- Open-source BLDC motor driver
+
+Project outcomes are reported by the portfolio owner. Design targets, prototypes, simulations, and demonstrated results are distinguished in each project. The wafer detection F1 metric applies to the project dataset; it is not a claim of production or independent validation.
 </pre></body></html>

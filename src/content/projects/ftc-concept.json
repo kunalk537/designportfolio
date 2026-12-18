@@ -1,0 +1,50 @@
+{
+  "id": "ftc-concept",
+  "title": "FTC Concept Design",
+  "summary": "A CAD concept for an FTC robot, integrating a mecanum drivetrain, front roller intake, and a rotating upper mechanism.",
+  "category": "Robotics",
+  "order": 7,
+  "tags": [
+    "Mechanical Design",
+    "CAD",
+    "Mechanism Design",
+    "Packaging"
+  ],
+  "media": [
+    {
+      "src": "/ftc-concept-assembly.png",
+      "alt": "Complete robot concept with mecanum chassis, front intake, and upper mechanism.",
+      "caption": "Complete robot concept with mecanum chassis, front intake, and upper mechanism."
+    },
+    {
+      "src": "/ftc-concept-mechanism.png",
+      "alt": "Detail of the upper wheel mechanism and supporting linkages.",
+      "caption": "Detail of the upper wheel mechanism and supporting linkages."
+    },
+    {
+      "src": "/ftc-concept-turret.png",
+      "alt": "Upper mechanism mounted on its rotating base.",
+      "caption": "Upper mechanism mounted on its rotating base."
+    },
+    {
+      "src": "/ftc-concept-chassis.png",
+      "alt": "Chassis detail showing the drivetrain and pocketed side plates.",
+      "caption": "Chassis detail showing the drivetrain and pocketed side plates."
+    }
+  ],
+  "context": "FIRST Tech Challenge · Mechanical concept",
+  "stage": "Concept design",
+  "outcome": "Developed a full robot CAD assembly to explore subsystem packaging and mechanical integration before fabrication.",
+  "highlights": [
+    "Packaged a front roller intake and elevated rotating mechanism within the chassis.",
+    "Designed pocketed structural plates and linkage supports around the drivetrain and upper assembly.",
+    "Explored the complete assembly and individual mechanisms in CAD; this project documents the concept stage."
+  ],
+  "paragraphs": [
+    "A CAD concept for an FTC robot, integrating a mecanum drivetrain, front roller intake, and a rotating upper mechanism.",
+    "Developed a full robot CAD assembly to explore subsystem packaging and mechanical integration before fabrication.",
+    "Packaged a front roller intake and elevated rotating mechanism within the chassis.",
+    "Designed pocketed structural plates and linkage supports around the drivetrain and upper assembly.",
+    "Explored the complete assembly and individual mechanisms in CAD; this project documents the concept stage."
+  ]
+}

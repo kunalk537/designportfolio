@@ -1,7 +1,7 @@
 {
   "id": "snosight",
   "title": "Smart Ski Goggles",
-  "summary": "My friend and I spotted a pair of AR ski goggles on Shark Tank, and were excited to order them until we saw the price tag of $350. We set about making our own version, which could either be in a custom 3D-printed format or retrofitted into any pair of goggles (which we almost immediately realized was a better idea). The difficulty came with the harsh environment the electronics would be subjected to and the small form factor. The AR effect was created with an OLED screen and a laminate on the goggles themselves, all powered by a custom PCB I slaved away for hours to create, and spent even more hours trying to fix.",
+  "summary": "Built a retrofit ski-goggle display with a custom PCB, OLED, and reflective laminate.",
   "tags": [
     "Embedded",
     "PCB Design",
@@ -14,28 +14,31 @@
     {
       "src": "/snosight-headshot-wide.jpg",
       "alt": "Headshot wearing the SnoSight smart ski goggles prototype",
-      "caption": "Taking them outside"
+      "caption": "Wearing the assembled ski-goggle prototype outdoors."
     },
     {
       "src": "/snosight-goggles.jpg",
       "alt": "SnoSight smart ski goggles prototype with display and connected electronics",
-      "caption": "Goggles, meet electronics"
+      "caption": "OLED display and electronics integrated with the goggles."
     },
     {
       "src": "/snosight3d.png",
       "alt": "Assembled SnoSight electronics board",
-      "caption": "The tiny board"
-    },
-    {
-      "src": "/snosight-debugging.png",
-      "alt": "Checking the SnoSight board with a multimeter; display edited to -1.47",
-      "caption": "Bench debugging"
+      "caption": "Assembled custom electronics board."
     }
   ],
   "paragraphs": [
-    "My friend and I spotted a pair of AR ski goggles on Shark Tank, and were excited to order them until we saw the price tag of $350. We set about making our own version, which could either be in a custom 3D-printed format or retrofitted into any pair of goggles (which we almost immediately realized was a better idea). The difficulty came with the harsh environment the electronics would be subjected to and the small form factor. The AR effect was created with an OLED screen and a laminate on the goggles themselves, all powered by a custom PCB I slaved away for hours to create, and spent even more hours trying to fix."
+    "Built a retrofit ski-goggle display with a custom PCB, OLED, and reflective laminate.",
+    "Designed and debugged the PCB powering the OLED and co-developed the reflected optical display in an assembled goggle prototype.",
+    "Moved from a custom 3D-printed goggle design to a retrofit assembly.",
+    "Packaged the display and electronics within the goggles’ limited space for outdoor use."
   ],
-  "outcome": "Trying to fit a little more into a pair of ski goggles.",
+  "outcome": "Designed and debugged the PCB powering the OLED and co-developed the reflected optical display in an assembled goggle prototype.",
   "category": "Electronics",
-  "order": 6
+  "order": 6,
+  "highlights": [
+    "Moved from a custom 3D-printed goggle design to a retrofit assembly.",
+    "Packaged the display and electronics within the goggles’ limited space for outdoor use."
+  ],
+  "stage": "Prototype assembled"
 }

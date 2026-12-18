@@ -1,7 +1,7 @@
 {
   "id": "semiconductor",
   "title": "Wafer alignment detection",
-  "summary": "I explored whether computer vision could spot misalignment in semiconductor wafer images. That meant collecting and labeling 560 microscope images, working around an uneven dataset, and training a YOLOv9 model. The model reached a reported F1 score of 0.95 on the project dataset, but only after over 30 different iterations with over 6000 total epochs of training. For a problem that is on such a microscopic scale, getting it this accurate required a whole lot of persistence. It was worth it though - just imagine how useful this could be.",
+  "summary": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.",
   "tags": [
     "Computer Vision",
     "Dataset Creation",
@@ -11,26 +11,32 @@
   "media": [
     {
       "src": "/semiconductor3.jpg",
-      "caption": "Under the microscope"
+      "caption": "Microscope image used to investigate wafer alignment."
     },
     {
       "src": "/semiconductor1.jpg",
-      "caption": "Building the dataset"
+      "caption": "Microscope images collected for the training dataset."
     },
     {
       "src": "/semiconductor2.png",
-      "caption": "How it did"
+      "caption": "Model evaluation results on the project dataset."
     },
     {
       "src": "/wafer-training-log.png",
       "alt": "YOLO training log showing losses, precision, recall, and validation metrics by epoch",
-      "caption": "Training, epoch by epoch"
+      "caption": "Training log: losses, precision, recall, and validation metrics."
     }
   ],
   "paragraphs": [
-    "I explored whether computer vision could spot misalignment in semiconductor wafer images. That meant collecting and labeling 560 microscope images, working around an uneven dataset, and training a YOLOv9 model. The model reached a reported F1 score of 0.95 on the project dataset, but only after over 30 different iterations with over 6000 total epochs of training. For a problem that is on such a microscopic scale, getting it this accurate required a whole lot of persistence. It was worth it though - just imagine how useful this could be."
+    "Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.",
+    "I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.",
+    "Worked with an uneven image dataset and evaluated precision and recall alongside training losses."
   ],
-  "outcome": "Looking for tiny mistakes through a microscope.",
+  "outcome": "I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.",
   "category": "Computer vision",
-  "order": 8
+  "order": 4,
+  "highlights": [
+    "Worked with an uneven image dataset and evaluated precision and recall alongside training losses."
+  ],
+  "stage": "Accepted for publication"
 }

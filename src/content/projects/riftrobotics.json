@@ -1,7 +1,7 @@
 {
   "id": "riftrobotics",
   "title": "FTC competition robot",
-  "summary": "This is the project where I can confidently say that I know how every single bit of hardware works, down to each screw and trace. I can't count the number of times I had to disassemble the linear slides or differential virtual four bar in the quest for optimization. But of course, there were plenty of electrical complications as well, from the installation of a servo power module to prevent voltage droop and the resoldering of a battery connector to recover the $300 REV Control Hub. Despite the hardware challenge, it was the leadership trials that took the cake; leading 7 people with different strengths, backgrounds, and personalities all while trying to develop a culture on the fly was certainly a novel experience.",
+  "summary": "Integrated 7 motors and 12 servos; restored a failed Control Hub and addressed servo voltage droop.",
   "tags": [
     "DFM",
     "Team Leadership",
@@ -15,31 +15,43 @@
     {
       "src": "/rift3.mp4",
       "alt": "FTC robot demonstration",
-      "caption": "In motion"
+      "caption": "Competition robot in operation.",
+      "poster": "/riftrobotics-video-poster.jpg"
     },
     {
       "src": "/riftresume.png",
       "alt": "Full FTC robot assembly with intake, slide mechanisms, and mecanum chassis",
-      "caption": "The whole robot"
+      "caption": "Full assembly: intake, linear slides, and mecanum chassis."
     },
     {
       "src": "/ftc-team.png",
       "alt": "Three FTC teammates with trophies outside a FIRST event",
-      "caption": "A few of the crew"
+      "caption": "Teammates at a FIRST event."
     },
     {
       "src": "/rift1.png",
-      "caption": "Under the hood"
+      "caption": "Robot hardware and internal assembly."
     },
     {
       "src": "/rift2.png",
-      "caption": "The intake"
+      "caption": "Intake mechanism."
     }
   ],
   "paragraphs": [
-    "This is the project where I can confidently say that I know how every single bit of hardware works, down to each screw and trace. I can't count the number of times I had to disassemble the linear slides or differential virtual four bar in the quest for optimization. But of course, there were plenty of electrical complications as well, from the installation of a servo power module to prevent voltage droop and the resoldering of a battery connector to recover the $300 REV Control Hub. Despite the hardware challenge, it was the leadership trials that took the cake; leading 7 people with different strengths, backgrounds, and personalities all while trying to develop a culture on the fly was certainly a novel experience."
+    "Integrated 7 motors and 12 servos; restored a failed Control Hub and addressed servo voltage droop.",
+    "Recovered the Control Hub by isolating and resoldering a faulty battery connector; integrated servo power support for simultaneous subsystem operation.",
+    "Led seven teammates through hardware design and build; integrated color sensing and vision for game-element alignment.",
+    "Used voltage and current measurements to troubleshoot electrical faults and built custom wiring harnesses.",
+    "Designed spring-retracted cable routing to prevent snagging through full three-stage slide extension."
   ],
-  "outcome": "A robot, a team, and a lot of moving parts.",
+  "outcome": "Recovered the Control Hub by isolating and resoldering a faulty battery connector; integrated servo power support for simultaneous subsystem operation.",
   "category": "Robotics",
-  "order": 5
+  "order": 3,
+  "highlights": [
+    "Led seven teammates through hardware design and build; integrated color sensing and vision for game-element alignment.",
+    "Used voltage and current measurements to troubleshoot electrical faults and built custom wiring harnesses.",
+    "Designed spring-retracted cable routing to prevent snagging through full three-stage slide extension."
+  ],
+  "context": "FTC · Project Lead · Jun 2024–Nov 2025",
+  "stage": "Robot demonstrated"
 }

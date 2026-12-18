@@ -1,11 +1,61 @@
 {
   "id": "nmbl",
-  "title": "Propeller-driven Venus traversal robot",
-  "summary": "More on this work soon.",
+  "title": "NASA CANVAS",
+  "summary": "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback.",
   "category": "Robotics",
-  "order": 2,
-  "tags": [],
-  "media": [],
-  "paragraphs": [],
-  "status": "coming-soon"
+  "order": 1,
+  "tags": [
+    "ESP32",
+    "Motor Control",
+    "I2C",
+    "Prototyping"
+  ],
+  "media": [
+    {
+      "src": "/canvas-prototype.png",
+      "alt": "Assembled CANVAS prototype with onboard propulsion and electronics.",
+      "caption": "Assembled CANVAS prototype with onboard propulsion and electronics."
+    },
+    {
+      "src": "/canvas-assembly.png",
+      "alt": "CAD assembly showing the shell and propulsor arrangement.",
+      "caption": "CAD assembly showing the shell and propulsor arrangement."
+    },
+    {
+      "src": "/canvas-section.png",
+      "alt": "Section view of the shell, internal supports, and mounting features.",
+      "caption": "Section view of the shell, internal supports, and mounting features."
+    },
+    {
+      "src": "/canvas-demo-1.mp4",
+      "type": "video",
+      "poster": "/canvas-demo-1.png",
+      "alt": "CANVAS prototype demonstration 1",
+      "caption": "Prototype testing — demonstration 1."
+    },
+    {
+      "src": "/canvas-demo-2.mp4",
+      "type": "video",
+      "poster": "/canvas-demo-2.png",
+      "alt": "CANVAS prototype demonstration 2",
+      "caption": "Prototype testing — demonstration 2."
+    }
+  ],
+  "paragraphs": [
+    "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback.",
+    "Cut structural mass from about 540 g to 160 g with a wireframe chassis and lightweight motor mounts.",
+    "Derived motor activation sequences and validated two- and four-beat rolling in simulation, reducing motor count from 12 to 8.",
+    "Bench-tested motor–propeller pairs; selected a pair producing 19 g thrust at 1.58 A.",
+    "Integrated ESP32-C3, BNO085 IMU, four dual-channel Motoron drivers, and a custom wiring harness; developed motor-control firmware and calibrated the IMU."
+  ],
+  "outcome": "Cut structural mass from about 540 g to 160 g with a wireframe chassis and lightweight motor mounts.",
+  "highlights": [
+    "Derived motor activation sequences and validated two- and four-beat rolling in simulation, reducing motor count from 12 to 8.",
+    "Bench-tested motor–propeller pairs; selected a pair producing 19 g thrust at 1.58 A.",
+    "Integrated ESP32-C3, BNO085 IMU, four dual-channel Motoron drivers, and a custom wiring harness; developed motor-control firmware and calibrated the IMU."
+  ],
+  "context": "Novel Mobile Robotics Laboratory · Undergraduate Researcher, NASA CANVAS · Aug 2026–present",
+  "proof": "540 → 160 g",
+  "proofLabel": "structural mass after chassis redesign",
+  "stage": "Traversal demonstrated"
 }

@@ -3,6 +3,10 @@ export type Project = {
  id: string
  title: string
  summary: string
+ context?: string
+ proof?: string
+ proofLabel?: string
+ stage?: string
  outcome?: string
  status?: 'coming-soon'
  highlights?: string[]

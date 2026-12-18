@@ -1,0 +1,1465 @@
+{
+  "/": {
+    "title": "kunal kaushik",
+    "description": "kunal kaushik, UIUC electrical engineering student: custom PCB design, embedded systems, motor control, robotics, and computer vision. View projects and résumé.",
+    "canonical": "https://kunalsk.com/",
+    "image": "https://kunalsk.com/social-preview.jpg",
+    "imageAlt": "kunal kaushik — electrical engineering, embedded systems, and robotics at UIUC",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kunalsk.com/#kunal-kaushik",
+          "name": "kunal kaushik",
+          "givenName": "Kunal",
+          "familyName": "Kaushik",
+          "url": "https://kunalsk.com/",
+          "image": "https://kunalsk.com/optimized/portrait-chest-up.webp",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "jobTitle": "Electrical engineering student",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Illinois Urbana-Champaign",
+            "url": "https://illinois.edu/"
+          },
+          "email": "mailto:kunalkaushik537@gmail.com",
+          "sameAs": [
+            "https://github.com/kunalk537",
+            "https://www.linkedin.com/in/kunalkaushik537"
+          ],
+          "knowsAbout": [
+            "Electrical engineering",
+            "Embedded systems",
+            "PCB design",
+            "CAN bus",
+            "Motor control",
+            "Robotics",
+            "Computer vision"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kunalsk.com/#website",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://kunalsk.com/#profile",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik — Engineering Portfolio",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "hasPart": [
+            {
+              "@id": "https://kunalsk.com/projects/nmbl/#project",
+              "name": "NASA CANVAS"
+            },
+            {
+              "@id": "https://kunalsk.com/projects/nova/#project",
+              "name": "Self-balancing humanoid"
+            },
+            {
+              "@id": "https://kunalsk.com/projects/riftrobotics/#project",
+              "name": "FTC competition robot"
+            },
+            {
+              "@id": "https://kunalsk.com/projects/semiconductor/#project",
+              "name": "Wafer alignment detection"
+            },
+            {
+              "@id": "https://kunalsk.com/projects/sensorarray/#project",
+              "name": "Peripheral Breakout Board"
+            },
+            {
+              "@id": "https://kunalsk.com/projects/snosight/#project",
+              "name": "Smart Ski Goggles"
+            },
+            {
+              "@id": "https://kunalsk.com/projects/ftc-concept/#project",
+              "name": "FTC Concept Design"
+            }
+          ]
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/nmbl/#project",
+          "url": "https://kunalsk.com/projects/nmbl/",
+          "name": "NASA CANVAS",
+          "description": "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback. Cut structural mass from about 540 g to 160 g with a wireframe chassis and lightweight motor mounts.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "ESP32"
+            },
+            {
+              "@type": "Thing",
+              "name": "Motor Control"
+            },
+            {
+              "@type": "Thing",
+              "name": "I2C"
+            },
+            {
+              "@type": "Thing",
+              "name": "Prototyping"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/canvas-prototype.webp",
+            "https://kunalsk.com/optimized/canvas-assembly.webp",
+            "https://kunalsk.com/optimized/canvas-section.webp",
+            "https://kunalsk.com/optimized/canvas-demo-1.webp",
+            "https://kunalsk.com/optimized/canvas-demo-2.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/nova/#project",
+          "url": "https://kunalsk.com/projects/nova/",
+          "name": "Self-balancing humanoid",
+          "description": "Demonstrated repeatable balancing on a single-wheel inverted-pendulum prototype. Brought up the power, sensing, and CAN-connected motor electronics supporting the balancing demonstration.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Motor Control"
+            },
+            {
+              "@type": "Thing",
+              "name": "Sensor Fusion"
+            },
+            {
+              "@type": "Thing",
+              "name": "Raspberry Pi"
+            },
+            {
+              "@type": "Thing",
+              "name": "CAN"
+            },
+            {
+              "@type": "Thing",
+              "name": "Python"
+            },
+            {
+              "@type": "Thing",
+              "name": "Soldering"
+            },
+            {
+              "@type": "Thing",
+              "name": "Crimping"
+            },
+            {
+              "@type": "Thing",
+              "name": "3D Printing"
+            },
+            {
+              "@type": "Thing",
+              "name": "CAD"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/nova-humanoid-poster.webp",
+            "https://kunalsk.com/optimized/nova-gearbox-studio.webp",
+            "https://kunalsk.com/optimized/nova1.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/riftrobotics/#project",
+          "url": "https://kunalsk.com/projects/riftrobotics/",
+          "name": "FTC competition robot",
+          "description": "Integrated 7 motors and 12 servos; restored a failed Control Hub and addressed servo voltage droop. Recovered the Control Hub by isolating and resoldering a faulty battery connector; integrated servo power support for simultaneous subsystem operation.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "DFM"
+            },
+            {
+              "@type": "Thing",
+              "name": "Team Leadership"
+            },
+            {
+              "@type": "Thing",
+              "name": "3D Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "Wiring"
+            },
+            {
+              "@type": "Thing",
+              "name": "Java"
+            },
+            {
+              "@type": "Thing",
+              "name": "C/C++"
+            },
+            {
+              "@type": "Thing",
+              "name": "Soldering"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/riftrobotics-video-poster.webp",
+            "https://kunalsk.com/optimized/riftresume.webp",
+            "https://kunalsk.com/optimized/ftc-team.webp",
+            "https://kunalsk.com/optimized/rift1.webp",
+            "https://kunalsk.com/optimized/rift2.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/semiconductor/#project",
+          "url": "https://kunalsk.com/projects/semiconductor/",
+          "name": "Wafer alignment detection",
+          "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection. I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Computer Vision"
+            },
+            {
+              "@type": "Thing",
+              "name": "Dataset Creation"
+            },
+            {
+              "@type": "Thing",
+              "name": "Model Training"
+            },
+            {
+              "@type": "Thing",
+              "name": "Performance Metric Analysis"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/semiconductor3.webp",
+            "https://kunalsk.com/optimized/semiconductor1.webp",
+            "https://kunalsk.com/optimized/semiconductor2.webp",
+            "https://kunalsk.com/optimized/wafer-training-log.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/sensorarray/#project",
+          "url": "https://kunalsk.com/projects/sensorarray/",
+          "name": "Peripheral Breakout Board",
+          "description": "Built a four-layer ESP32 peripheral board and reused it to connect motors and servos across prototypes. Took the board from schematic and four-layer layout to an assembled platform connected to control and peripheral hardware.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Embedded"
+            },
+            {
+              "@type": "Thing",
+              "name": "PCB Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "Motor Control"
+            },
+            {
+              "@type": "Thing",
+              "name": "I2C"
+            },
+            {
+              "@type": "Thing",
+              "name": "C/C++"
+            },
+            {
+              "@type": "Thing",
+              "name": "Soldering"
+            },
+            {
+              "@type": "Thing",
+              "name": "4-layer"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/peripheral-breakout-board.webp",
+            "https://kunalsk.com/optimized/peripheral-board-connected.webp",
+            "https://kunalsk.com/optimized/rumble1.webp",
+            "https://kunalsk.com/optimized/rift-rumble-v2-concept-render.webp",
+            "https://kunalsk.com/optimized/rift-rumble-v2-concept-layout.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/snosight/#project",
+          "url": "https://kunalsk.com/projects/snosight/",
+          "name": "Smart Ski Goggles",
+          "description": "Built a retrofit ski-goggle display with a custom PCB, OLED, and reflective laminate. Designed and debugged the PCB powering the OLED and co-developed the reflected optical display in an assembled goggle prototype.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Embedded"
+            },
+            {
+              "@type": "Thing",
+              "name": "PCB Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "Smartphone Integration"
+            },
+            {
+              "@type": "Thing",
+              "name": "I2C"
+            },
+            {
+              "@type": "Thing",
+              "name": "C/C++"
+            },
+            {
+              "@type": "Thing",
+              "name": "Soldering"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/snosight-headshot-wide.webp",
+            "https://kunalsk.com/optimized/snosight-goggles.webp",
+            "https://kunalsk.com/optimized/snosight3d.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/ftc-concept/#project",
+          "url": "https://kunalsk.com/projects/ftc-concept/",
+          "name": "FTC Concept Design",
+          "description": "A CAD concept for an FTC robot, integrating a mecanum drivetrain, front roller intake, and a rotating upper mechanism. Developed a full robot CAD assembly to explore subsystem packaging and mechanical integration before fabrication.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Mechanical Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "CAD"
+            },
+            {
+              "@type": "Thing",
+              "name": "Mechanism Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "Packaging"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/ftc-concept-assembly.webp",
+            "https://kunalsk.com/optimized/ftc-concept-mechanism.webp",
+            "https://kunalsk.com/optimized/ftc-concept-turret.webp",
+            "https://kunalsk.com/optimized/ftc-concept-chassis.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        }
+      ]
+    }
+  },
+  "/projects/nmbl/": {
+    "title": "NASA CANVAS | kunal kaushik — Electrical Engineering",
+    "description": "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback.",
+    "canonical": "https://kunalsk.com/projects/nmbl/",
+    "image": "https://kunalsk.com/optimized/canvas-prototype.webp",
+    "imageAlt": "NASA CANVAS",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kunalsk.com/#kunal-kaushik",
+          "name": "kunal kaushik",
+          "givenName": "Kunal",
+          "familyName": "Kaushik",
+          "url": "https://kunalsk.com/",
+          "image": "https://kunalsk.com/optimized/portrait-chest-up.webp",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "jobTitle": "Electrical engineering student",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Illinois Urbana-Champaign",
+            "url": "https://illinois.edu/"
+          },
+          "email": "mailto:kunalkaushik537@gmail.com",
+          "sameAs": [
+            "https://github.com/kunalk537",
+            "https://www.linkedin.com/in/kunalkaushik537"
+          ],
+          "knowsAbout": [
+            "Electrical engineering",
+            "Embedded systems",
+            "PCB design",
+            "CAN bus",
+            "Motor control",
+            "Robotics",
+            "Computer vision"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kunalsk.com/#website",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kunalsk.com/projects/nmbl/#webpage",
+          "url": "https://kunalsk.com/projects/nmbl/",
+          "name": "NASA CANVAS",
+          "description": "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kunalsk.com/projects/nmbl/#project"
+          },
+          "breadcrumb": {
+            "@id": "https://kunalsk.com/projects/nmbl/#breadcrumbs"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/nmbl/#project",
+          "url": "https://kunalsk.com/projects/nmbl/",
+          "name": "NASA CANVAS",
+          "description": "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback. Cut structural mass from about 540 g to 160 g with a wireframe chassis and lightweight motor mounts.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "ESP32"
+            },
+            {
+              "@type": "Thing",
+              "name": "Motor Control"
+            },
+            {
+              "@type": "Thing",
+              "name": "I2C"
+            },
+            {
+              "@type": "Thing",
+              "name": "Prototyping"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/canvas-prototype.webp",
+            "https://kunalsk.com/optimized/canvas-assembly.webp",
+            "https://kunalsk.com/optimized/canvas-section.webp",
+            "https://kunalsk.com/optimized/canvas-demo-1.webp",
+            "https://kunalsk.com/optimized/canvas-demo-2.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kunalsk.com/projects/nmbl/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "kunal kaushik",
+              "item": "https://kunalsk.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "NASA CANVAS",
+              "item": "https://kunalsk.com/projects/nmbl/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/projects/nova/": {
+    "title": "Self-balancing humanoid | kunal kaushik — Electrical Engineering",
+    "description": "Demonstrated repeatable balancing on a single-wheel inverted-pendulum prototype.",
+    "canonical": "https://kunalsk.com/projects/nova/",
+    "image": "https://kunalsk.com/optimized/nova-humanoid-poster.webp",
+    "imageAlt": "Self-balancing humanoid",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kunalsk.com/#kunal-kaushik",
+          "name": "kunal kaushik",
+          "givenName": "Kunal",
+          "familyName": "Kaushik",
+          "url": "https://kunalsk.com/",
+          "image": "https://kunalsk.com/optimized/portrait-chest-up.webp",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "jobTitle": "Electrical engineering student",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Illinois Urbana-Champaign",
+            "url": "https://illinois.edu/"
+          },
+          "email": "mailto:kunalkaushik537@gmail.com",
+          "sameAs": [
+            "https://github.com/kunalk537",
+            "https://www.linkedin.com/in/kunalkaushik537"
+          ],
+          "knowsAbout": [
+            "Electrical engineering",
+            "Embedded systems",
+            "PCB design",
+            "CAN bus",
+            "Motor control",
+            "Robotics",
+            "Computer vision"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kunalsk.com/#website",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kunalsk.com/projects/nova/#webpage",
+          "url": "https://kunalsk.com/projects/nova/",
+          "name": "Self-balancing humanoid",
+          "description": "Demonstrated repeatable balancing on a single-wheel inverted-pendulum prototype.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kunalsk.com/projects/nova/#project"
+          },
+          "breadcrumb": {
+            "@id": "https://kunalsk.com/projects/nova/#breadcrumbs"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/nova/#project",
+          "url": "https://kunalsk.com/projects/nova/",
+          "name": "Self-balancing humanoid",
+          "description": "Demonstrated repeatable balancing on a single-wheel inverted-pendulum prototype. Brought up the power, sensing, and CAN-connected motor electronics supporting the balancing demonstration.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Motor Control"
+            },
+            {
+              "@type": "Thing",
+              "name": "Sensor Fusion"
+            },
+            {
+              "@type": "Thing",
+              "name": "Raspberry Pi"
+            },
+            {
+              "@type": "Thing",
+              "name": "CAN"
+            },
+            {
+              "@type": "Thing",
+              "name": "Python"
+            },
+            {
+              "@type": "Thing",
+              "name": "Soldering"
+            },
+            {
+              "@type": "Thing",
+              "name": "Crimping"
+            },
+            {
+              "@type": "Thing",
+              "name": "3D Printing"
+            },
+            {
+              "@type": "Thing",
+              "name": "CAD"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/nova-humanoid-poster.webp",
+            "https://kunalsk.com/optimized/nova-gearbox-studio.webp",
+            "https://kunalsk.com/optimized/nova1.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kunalsk.com/projects/nova/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "kunal kaushik",
+              "item": "https://kunalsk.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Self-balancing humanoid",
+              "item": "https://kunalsk.com/projects/nova/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/projects/riftrobotics/": {
+    "title": "FTC competition robot | kunal kaushik — Electrical Engineering",
+    "description": "Integrated 7 motors and 12 servos; restored a failed Control Hub and addressed servo voltage droop.",
+    "canonical": "https://kunalsk.com/projects/riftrobotics/",
+    "image": "https://kunalsk.com/optimized/riftrobotics-video-poster.webp",
+    "imageAlt": "FTC competition robot",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kunalsk.com/#kunal-kaushik",
+          "name": "kunal kaushik",
+          "givenName": "Kunal",
+          "familyName": "Kaushik",
+          "url": "https://kunalsk.com/",
+          "image": "https://kunalsk.com/optimized/portrait-chest-up.webp",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "jobTitle": "Electrical engineering student",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Illinois Urbana-Champaign",
+            "url": "https://illinois.edu/"
+          },
+          "email": "mailto:kunalkaushik537@gmail.com",
+          "sameAs": [
+            "https://github.com/kunalk537",
+            "https://www.linkedin.com/in/kunalkaushik537"
+          ],
+          "knowsAbout": [
+            "Electrical engineering",
+            "Embedded systems",
+            "PCB design",
+            "CAN bus",
+            "Motor control",
+            "Robotics",
+            "Computer vision"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kunalsk.com/#website",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kunalsk.com/projects/riftrobotics/#webpage",
+          "url": "https://kunalsk.com/projects/riftrobotics/",
+          "name": "FTC competition robot",
+          "description": "Integrated 7 motors and 12 servos; restored a failed Control Hub and addressed servo voltage droop.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kunalsk.com/projects/riftrobotics/#project"
+          },
+          "breadcrumb": {
+            "@id": "https://kunalsk.com/projects/riftrobotics/#breadcrumbs"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/riftrobotics/#project",
+          "url": "https://kunalsk.com/projects/riftrobotics/",
+          "name": "FTC competition robot",
+          "description": "Integrated 7 motors and 12 servos; restored a failed Control Hub and addressed servo voltage droop. Recovered the Control Hub by isolating and resoldering a faulty battery connector; integrated servo power support for simultaneous subsystem operation.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "DFM"
+            },
+            {
+              "@type": "Thing",
+              "name": "Team Leadership"
+            },
+            {
+              "@type": "Thing",
+              "name": "3D Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "Wiring"
+            },
+            {
+              "@type": "Thing",
+              "name": "Java"
+            },
+            {
+              "@type": "Thing",
+              "name": "C/C++"
+            },
+            {
+              "@type": "Thing",
+              "name": "Soldering"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/riftrobotics-video-poster.webp",
+            "https://kunalsk.com/optimized/riftresume.webp",
+            "https://kunalsk.com/optimized/ftc-team.webp",
+            "https://kunalsk.com/optimized/rift1.webp",
+            "https://kunalsk.com/optimized/rift2.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kunalsk.com/projects/riftrobotics/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "kunal kaushik",
+              "item": "https://kunalsk.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "FTC competition robot",
+              "item": "https://kunalsk.com/projects/riftrobotics/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/projects/semiconductor/": {
+    "title": "Wafer alignment detection | kunal kaushik — Electrical Engineering",
+    "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.",
+    "canonical": "https://kunalsk.com/projects/semiconductor/",
+    "image": "https://kunalsk.com/optimized/semiconductor3.webp",
+    "imageAlt": "Wafer alignment detection",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kunalsk.com/#kunal-kaushik",
+          "name": "kunal kaushik",
+          "givenName": "Kunal",
+          "familyName": "Kaushik",
+          "url": "https://kunalsk.com/",
+          "image": "https://kunalsk.com/optimized/portrait-chest-up.webp",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "jobTitle": "Electrical engineering student",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Illinois Urbana-Champaign",
+            "url": "https://illinois.edu/"
+          },
+          "email": "mailto:kunalkaushik537@gmail.com",
+          "sameAs": [
+            "https://github.com/kunalk537",
+            "https://www.linkedin.com/in/kunalkaushik537"
+          ],
+          "knowsAbout": [
+            "Electrical engineering",
+            "Embedded systems",
+            "PCB design",
+            "CAN bus",
+            "Motor control",
+            "Robotics",
+            "Computer vision"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kunalsk.com/#website",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kunalsk.com/projects/semiconductor/#webpage",
+          "url": "https://kunalsk.com/projects/semiconductor/",
+          "name": "Wafer alignment detection",
+          "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kunalsk.com/projects/semiconductor/#project"
+          },
+          "breadcrumb": {
+            "@id": "https://kunalsk.com/projects/semiconductor/#breadcrumbs"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/semiconductor/#project",
+          "url": "https://kunalsk.com/projects/semiconductor/",
+          "name": "Wafer alignment detection",
+          "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection. I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Computer Vision"
+            },
+            {
+              "@type": "Thing",
+              "name": "Dataset Creation"
+            },
+            {
+              "@type": "Thing",
+              "name": "Model Training"
+            },
+            {
+              "@type": "Thing",
+              "name": "Performance Metric Analysis"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/semiconductor3.webp",
+            "https://kunalsk.com/optimized/semiconductor1.webp",
+            "https://kunalsk.com/optimized/semiconductor2.webp",
+            "https://kunalsk.com/optimized/wafer-training-log.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kunalsk.com/projects/semiconductor/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "kunal kaushik",
+              "item": "https://kunalsk.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Wafer alignment detection",
+              "item": "https://kunalsk.com/projects/semiconductor/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/projects/sensorarray/": {
+    "title": "Peripheral Breakout Board | kunal kaushik — Electrical Engineering",
+    "description": "Built a four-layer ESP32 peripheral board and reused it to connect motors and servos across prototypes.",
+    "canonical": "https://kunalsk.com/projects/sensorarray/",
+    "image": "https://kunalsk.com/optimized/peripheral-breakout-board.webp",
+    "imageAlt": "Peripheral Breakout Board",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kunalsk.com/#kunal-kaushik",
+          "name": "kunal kaushik",
+          "givenName": "Kunal",
+          "familyName": "Kaushik",
+          "url": "https://kunalsk.com/",
+          "image": "https://kunalsk.com/optimized/portrait-chest-up.webp",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "jobTitle": "Electrical engineering student",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Illinois Urbana-Champaign",
+            "url": "https://illinois.edu/"
+          },
+          "email": "mailto:kunalkaushik537@gmail.com",
+          "sameAs": [
+            "https://github.com/kunalk537",
+            "https://www.linkedin.com/in/kunalkaushik537"
+          ],
+          "knowsAbout": [
+            "Electrical engineering",
+            "Embedded systems",
+            "PCB design",
+            "CAN bus",
+            "Motor control",
+            "Robotics",
+            "Computer vision"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kunalsk.com/#website",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kunalsk.com/projects/sensorarray/#webpage",
+          "url": "https://kunalsk.com/projects/sensorarray/",
+          "name": "Peripheral Breakout Board",
+          "description": "Built a four-layer ESP32 peripheral board and reused it to connect motors and servos across prototypes.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kunalsk.com/projects/sensorarray/#project"
+          },
+          "breadcrumb": {
+            "@id": "https://kunalsk.com/projects/sensorarray/#breadcrumbs"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/sensorarray/#project",
+          "url": "https://kunalsk.com/projects/sensorarray/",
+          "name": "Peripheral Breakout Board",
+          "description": "Built a four-layer ESP32 peripheral board and reused it to connect motors and servos across prototypes. Took the board from schematic and four-layer layout to an assembled platform connected to control and peripheral hardware.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Embedded"
+            },
+            {
+              "@type": "Thing",
+              "name": "PCB Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "Motor Control"
+            },
+            {
+              "@type": "Thing",
+              "name": "I2C"
+            },
+            {
+              "@type": "Thing",
+              "name": "C/C++"
+            },
+            {
+              "@type": "Thing",
+              "name": "Soldering"
+            },
+            {
+              "@type": "Thing",
+              "name": "4-layer"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/peripheral-breakout-board.webp",
+            "https://kunalsk.com/optimized/peripheral-board-connected.webp",
+            "https://kunalsk.com/optimized/rumble1.webp",
+            "https://kunalsk.com/optimized/rift-rumble-v2-concept-render.webp",
+            "https://kunalsk.com/optimized/rift-rumble-v2-concept-layout.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kunalsk.com/projects/sensorarray/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "kunal kaushik",
+              "item": "https://kunalsk.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Peripheral Breakout Board",
+              "item": "https://kunalsk.com/projects/sensorarray/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/projects/snosight/": {
+    "title": "Smart Ski Goggles | kunal kaushik — Electrical Engineering",
+    "description": "Built a retrofit ski-goggle display with a custom PCB, OLED, and reflective laminate.",
+    "canonical": "https://kunalsk.com/projects/snosight/",
+    "image": "https://kunalsk.com/optimized/snosight-headshot-wide.webp",
+    "imageAlt": "Smart Ski Goggles",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kunalsk.com/#kunal-kaushik",
+          "name": "kunal kaushik",
+          "givenName": "Kunal",
+          "familyName": "Kaushik",
+          "url": "https://kunalsk.com/",
+          "image": "https://kunalsk.com/optimized/portrait-chest-up.webp",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "jobTitle": "Electrical engineering student",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Illinois Urbana-Champaign",
+            "url": "https://illinois.edu/"
+          },
+          "email": "mailto:kunalkaushik537@gmail.com",
+          "sameAs": [
+            "https://github.com/kunalk537",
+            "https://www.linkedin.com/in/kunalkaushik537"
+          ],
+          "knowsAbout": [
+            "Electrical engineering",
+            "Embedded systems",
+            "PCB design",
+            "CAN bus",
+            "Motor control",
+            "Robotics",
+            "Computer vision"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kunalsk.com/#website",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kunalsk.com/projects/snosight/#webpage",
+          "url": "https://kunalsk.com/projects/snosight/",
+          "name": "Smart Ski Goggles",
+          "description": "Built a retrofit ski-goggle display with a custom PCB, OLED, and reflective laminate.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kunalsk.com/projects/snosight/#project"
+          },
+          "breadcrumb": {
+            "@id": "https://kunalsk.com/projects/snosight/#breadcrumbs"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/snosight/#project",
+          "url": "https://kunalsk.com/projects/snosight/",
+          "name": "Smart Ski Goggles",
+          "description": "Built a retrofit ski-goggle display with a custom PCB, OLED, and reflective laminate. Designed and debugged the PCB powering the OLED and co-developed the reflected optical display in an assembled goggle prototype.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Embedded"
+            },
+            {
+              "@type": "Thing",
+              "name": "PCB Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "Smartphone Integration"
+            },
+            {
+              "@type": "Thing",
+              "name": "I2C"
+            },
+            {
+              "@type": "Thing",
+              "name": "C/C++"
+            },
+            {
+              "@type": "Thing",
+              "name": "Soldering"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/snosight-headshot-wide.webp",
+            "https://kunalsk.com/optimized/snosight-goggles.webp",
+            "https://kunalsk.com/optimized/snosight3d.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kunalsk.com/projects/snosight/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "kunal kaushik",
+              "item": "https://kunalsk.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Smart Ski Goggles",
+              "item": "https://kunalsk.com/projects/snosight/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/projects/ftc-concept/": {
+    "title": "FTC Concept Design | kunal kaushik — Electrical Engineering",
+    "description": "A CAD concept for an FTC robot, integrating a mecanum drivetrain, front roller intake, and a rotating upper mechanism.",
+    "canonical": "https://kunalsk.com/projects/ftc-concept/",
+    "image": "https://kunalsk.com/optimized/ftc-concept-assembly.webp",
+    "imageAlt": "FTC Concept Design",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kunalsk.com/#kunal-kaushik",
+          "name": "kunal kaushik",
+          "givenName": "Kunal",
+          "familyName": "Kaushik",
+          "url": "https://kunalsk.com/",
+          "image": "https://kunalsk.com/optimized/portrait-chest-up.webp",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "jobTitle": "Electrical engineering student",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Illinois Urbana-Champaign",
+            "url": "https://illinois.edu/"
+          },
+          "email": "mailto:kunalkaushik537@gmail.com",
+          "sameAs": [
+            "https://github.com/kunalk537",
+            "https://www.linkedin.com/in/kunalkaushik537"
+          ],
+          "knowsAbout": [
+            "Electrical engineering",
+            "Embedded systems",
+            "PCB design",
+            "CAN bus",
+            "Motor control",
+            "Robotics",
+            "Computer vision"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kunalsk.com/#website",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kunalsk.com/projects/ftc-concept/#webpage",
+          "url": "https://kunalsk.com/projects/ftc-concept/",
+          "name": "FTC Concept Design",
+          "description": "A CAD concept for an FTC robot, integrating a mecanum drivetrain, front roller intake, and a rotating upper mechanism.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kunalsk.com/projects/ftc-concept/#project"
+          },
+          "breadcrumb": {
+            "@id": "https://kunalsk.com/projects/ftc-concept/#breadcrumbs"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/ftc-concept/#project",
+          "url": "https://kunalsk.com/projects/ftc-concept/",
+          "name": "FTC Concept Design",
+          "description": "A CAD concept for an FTC robot, integrating a mecanum drivetrain, front roller intake, and a rotating upper mechanism. Developed a full robot CAD assembly to explore subsystem packaging and mechanical integration before fabrication.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "Mechanical Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "CAD"
+            },
+            {
+              "@type": "Thing",
+              "name": "Mechanism Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "Packaging"
+            }
+          ],
+          "image": [
+            "https://kunalsk.com/optimized/ftc-concept-assembly.webp",
+            "https://kunalsk.com/optimized/ftc-concept-mechanism.webp",
+            "https://kunalsk.com/optimized/ftc-concept-turret.webp",
+            "https://kunalsk.com/optimized/ftc-concept-chassis.webp"
+          ],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kunalsk.com/projects/ftc-concept/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "kunal kaushik",
+              "item": "https://kunalsk.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "FTC Concept Design",
+              "item": "https://kunalsk.com/projects/ftc-concept/"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/projects/bldc/": {
+    "title": "Open-source BLDC motor driver | kunal kaushik — Electrical Engineering",
+    "description": "Designed an ESP32-C5 controller schematic and three-phase power stage targeting 10–36 V input.",
+    "canonical": "https://kunalsk.com/projects/bldc/",
+    "image": "https://kunalsk.com/social-preview.jpg",
+    "imageAlt": "Open-source BLDC motor driver",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://kunalsk.com/#kunal-kaushik",
+          "name": "kunal kaushik",
+          "givenName": "Kunal",
+          "familyName": "Kaushik",
+          "url": "https://kunalsk.com/",
+          "image": "https://kunalsk.com/optimized/portrait-chest-up.webp",
+          "description": "Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.",
+          "jobTitle": "Electrical engineering student",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Illinois Urbana-Champaign",
+            "url": "https://illinois.edu/"
+          },
+          "email": "mailto:kunalkaushik537@gmail.com",
+          "sameAs": [
+            "https://github.com/kunalk537",
+            "https://www.linkedin.com/in/kunalkaushik537"
+          ],
+          "knowsAbout": [
+            "Electrical engineering",
+            "Embedded systems",
+            "PCB design",
+            "CAN bus",
+            "Motor control",
+            "Robotics",
+            "Computer vision"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kunalsk.com/#website",
+          "url": "https://kunalsk.com/",
+          "name": "kunal kaushik",
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kunalsk.com/projects/bldc/#webpage",
+          "url": "https://kunalsk.com/projects/bldc/",
+          "name": "Open-source BLDC motor driver",
+          "description": "Designed an ESP32-C5 controller schematic and three-phase power stage targeting 10–36 V input.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#website"
+          },
+          "mainEntity": {
+            "@id": "https://kunalsk.com/projects/bldc/#project"
+          },
+          "breadcrumb": {
+            "@id": "https://kunalsk.com/projects/bldc/#breadcrumbs"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://kunalsk.com/projects/bldc/#project",
+          "url": "https://kunalsk.com/projects/bldc/",
+          "name": "Open-source BLDC motor driver",
+          "description": "Designed an ESP32-C5 controller schematic and three-phase power stage targeting 10–36 V input. Prepared the design for PCB layout with custom component footprints; hardware validation and field-oriented control remain future work.",
+          "creator": {
+            "@id": "https://kunalsk.com/#kunal-kaushik"
+          },
+          "inLanguage": "en",
+          "about": [
+            {
+              "@type": "Thing",
+              "name": "ESP32"
+            },
+            {
+              "@type": "Thing",
+              "name": "Schematic Design"
+            },
+            {
+              "@type": "Thing",
+              "name": "Motor Control"
+            },
+            {
+              "@type": "Thing",
+              "name": "Power Electronics"
+            }
+          ],
+          "image": [],
+          "isPartOf": {
+            "@id": "https://kunalsk.com/#profile"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://kunalsk.com/projects/bldc/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "kunal kaushik",
+              "item": "https://kunalsk.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Open-source BLDC motor driver",
+              "item": "https://kunalsk.com/projects/bldc/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

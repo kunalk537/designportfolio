@@ -1,11 +1,32 @@
 {
   "id": "bldc",
   "title": "Open-source BLDC motor driver",
-  "summary": "More on this work soon.",
+  "summary": "Designed an ESP32-C5 controller schematic and three-phase power stage targeting 10–36 V input.",
   "category": "Electronics",
-  "order": 3,
-  "tags": [],
+  "order": 9,
+  "tags": [
+    "ESP32",
+    "Schematic Design",
+    "Motor Control",
+    "Power Electronics"
+  ],
   "media": [],
-  "paragraphs": [],
+  "paragraphs": [
+    "Designed an ESP32-C5 controller schematic and three-phase power stage targeting 10–36 V input.",
+    "Prepared the design for PCB layout with custom component footprints; hardware validation and field-oriented control remain future work.",
+    "Specified DRV8323SRTAR gate driving, CSD MOSFETs, and quadrature encoder feedback.",
+    "Designed buck/LDO logic supplies, bus capacitance, ESD protection, and reverse-polarity protection.",
+    "Planned CAN/power connectors and USB-C connectivity."
+  ],
+  "outcome": "Prepared the design for PCB layout with custom component footprints; hardware validation and field-oriented control remain future work.",
+  "highlights": [
+    "Specified DRV8323SRTAR gate driving, CSD MOSFETs, and quadrature encoder feedback.",
+    "Designed buck/LDO logic supplies, bus capacitance, ESD protection, and reverse-polarity protection.",
+    "Planned CAN/power connectors and USB-C connectivity."
+  ],
+  "context": "Independent project · Apr 2026–present",
+  "proof": "10–36 V",
+  "proofLabel": "target input range · not yet bench-validated",
+  "stage": "In development",
   "status": "coming-soon"
 }
