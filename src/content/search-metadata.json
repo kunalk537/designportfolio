@@ -244,7 +244,7 @@
           "@id": "https://kunalsk.com/projects/semiconductor/#project",
           "url": "https://kunalsk.com/projects/semiconductor/",
           "name": "Wafer alignment detection",
-          "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection. I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.",
+          "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. A YOLOv9c detector that reads Vernier alignment gauges in optical-microscope images and flags layer-to-layer misregistration at every gauge site. Built a YOLOv9c detector that localizes the nine bar sites in each X/Y Vernier gauge and classifies every site as aligned or misaligned across three mask-layer pairs (M2→M1, M3→M1, M4→M3).",
           "creator": {
             "@id": "https://kunalsk.com/#kunal-kaushik"
           },
@@ -256,22 +256,28 @@
             },
             {
               "@type": "Thing",
-              "name": "Dataset Creation"
+              "name": "YOLOv9"
             },
             {
               "@type": "Thing",
-              "name": "Model Training"
+              "name": "PyTorch"
             },
             {
               "@type": "Thing",
-              "name": "Performance Metric Analysis"
+              "name": "Dataset Engineering"
+            },
+            {
+              "@type": "Thing",
+              "name": "Data Provenance"
+            },
+            {
+              "@type": "Thing",
+              "name": "Python"
             }
           ],
           "image": [
             "https://kunalsk.com/optimized/semiconductor3.webp",
-            "https://kunalsk.com/optimized/semiconductor1.webp",
-            "https://kunalsk.com/optimized/semiconductor2.webp",
-            "https://kunalsk.com/optimized/wafer-training-log.webp"
+            "https://kunalsk.com/optimized/semiconductor1.webp"
           ],
           "isPartOf": {
             "@id": "https://kunalsk.com/#profile"
@@ -824,7 +830,7 @@
   },
   "/projects/semiconductor/": {
     "title": "Wafer alignment detection | kunal kaushik — Electrical Engineering",
-    "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.",
+    "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. A YOLOv9c detector that reads Vernier alignment gauges in optical-microscope images and flags layer-to-layer misregistration at every gauge site.",
     "canonical": "https://kunalsk.com/projects/semiconductor/",
     "image": "https://kunalsk.com/optimized/semiconductor3.webp",
     "imageAlt": "Wafer alignment detection",
@@ -876,7 +882,7 @@
           "@id": "https://kunalsk.com/projects/semiconductor/#webpage",
           "url": "https://kunalsk.com/projects/semiconductor/",
           "name": "Wafer alignment detection",
-          "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.",
+          "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. A YOLOv9c detector that reads Vernier alignment gauges in optical-microscope images and flags layer-to-layer misregistration at every gauge site.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://kunalsk.com/#website"
@@ -893,7 +899,7 @@
           "@id": "https://kunalsk.com/projects/semiconductor/#project",
           "url": "https://kunalsk.com/projects/semiconductor/",
           "name": "Wafer alignment detection",
-          "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection. I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.",
+          "description": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. A YOLOv9c detector that reads Vernier alignment gauges in optical-microscope images and flags layer-to-layer misregistration at every gauge site. Built a YOLOv9c detector that localizes the nine bar sites in each X/Y Vernier gauge and classifies every site as aligned or misaligned across three mask-layer pairs (M2→M1, M3→M1, M4→M3).",
           "creator": {
             "@id": "https://kunalsk.com/#kunal-kaushik"
           },
@@ -905,22 +911,28 @@
             },
             {
               "@type": "Thing",
-              "name": "Dataset Creation"
+              "name": "YOLOv9"
             },
             {
               "@type": "Thing",
-              "name": "Model Training"
+              "name": "PyTorch"
             },
             {
               "@type": "Thing",
-              "name": "Performance Metric Analysis"
+              "name": "Dataset Engineering"
+            },
+            {
+              "@type": "Thing",
+              "name": "Data Provenance"
+            },
+            {
+              "@type": "Thing",
+              "name": "Python"
             }
           ],
           "image": [
             "https://kunalsk.com/optimized/semiconductor3.webp",
-            "https://kunalsk.com/optimized/semiconductor1.webp",
-            "https://kunalsk.com/optimized/semiconductor2.webp",
-            "https://kunalsk.com/optimized/wafer-training-log.webp"
+            "https://kunalsk.com/optimized/semiconductor1.webp"
           ],
           "isPartOf": {
             "@id": "https://kunalsk.com/#profile"

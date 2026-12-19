@@ -14,7 +14,7 @@ GitHub: https://github.com/kunalk537
 - [NASA CANVAS](https://kunalsk.com/projects/nmbl/): A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback.
 - [Self-balancing humanoid](https://kunalsk.com/projects/nova/): Demonstrated repeatable balancing on a single-wheel inverted-pendulum prototype.
 - [FTC competition robot](https://kunalsk.com/projects/riftrobotics/): Integrated 7 motors and 12 servos; restored a failed Control Hub and addressed servo voltage droop.
-- [Wafer alignment detection](https://kunalsk.com/projects/semiconductor/): My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.
+- [Wafer alignment detection](https://kunalsk.com/projects/semiconductor/): My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. A YOLOv9c detector that reads Vernier alignment gauges in optical-microscope images and flags layer-to-layer misregistration at every gauge site.
 - [Peripheral Breakout Board](https://kunalsk.com/projects/sensorarray/): Built a four-layer ESP32 peripheral board and reused it to connect motors and servos across prototypes.
 - [Smart Ski Goggles](https://kunalsk.com/projects/snosight/): Built a retrofit ski-goggle display with a custom PCB, OLED, and reflective laminate.
 - [FTC Concept Design](https://kunalsk.com/projects/ftc-concept/): A CAD concept for an FTC robot, integrating a mecanum drivetrain, front roller intake, and a rotating upper mechanism.
@@ -29,4 +29,4 @@ GitHub: https://github.com/kunalk537
 - [Readable portfolio overview](https://kunalsk.com/ai/)
 - [Sitemap](https://kunalsk.com/sitemap.xml)
 
-Project outcomes are reported by the portfolio owner. Design targets, prototypes, simulations, and demonstrated results are distinguished in each project. The wafer detection F1 metric applies to the project dataset; it is not a claim of production or independent validation.
+Project outcomes are reported by the portfolio owner. Design targets, prototypes, simulations, and demonstrated results are distinguished in each project.

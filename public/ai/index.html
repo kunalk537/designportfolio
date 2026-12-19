@@ -88,19 +88,20 @@ Canonical source: https://kunalsk.com/projects/semiconductor/
 Category: Computer vision
 Stage: Accepted for publication
 
-My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.
+My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. A YOLOv9c detector that reads Vernier alignment gauges in optical-microscope images and flags layer-to-layer misregistration at every gauge site.
 
-My contribution: I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.
+My contribution: Built a YOLOv9c detector that localizes the nine bar sites in each X/Y Vernier gauge and classifies every site as aligned or misaligned across three mask-layer pairs (M2→M1, M3→M1, M4→M3).
 
-- Worked with an uneven image dataset and evaluated precision and recall alongside training losses.
+- Recovered and audited all 638 original microscope crops, reconciled 1,375 historical dataset files against the lab’s wafer mapping, and curated 5,728 labeled gauge sites.
+- Engineered a leakage-free split that keeps parent photos, X/Y crop pairs and 158 die groups intact, with zero cross-partition overlap by source, photo, die or SHA-256 image hash.
+- Ran a blind second-annotator study and adjudicated every flagged label against a written annotation guide, producing a corrected 637-image label set.
+- Built a reproducible Ultralytics/CUDA pipeline: offline augmentation, validation-only checkpoint and threshold selection, and GPU latency benchmarking.
 
-Technologies: Computer Vision, Dataset Creation, Model Training, Performance Metric Analysis
+Technologies: Computer Vision, YOLOv9, PyTorch, Dataset Engineering, Data Provenance, Python
 
 Evidence and media:
 - https://kunalsk.com/semiconductor3.jpg — Microscope image used to investigate wafer alignment.
 - https://kunalsk.com/semiconductor1.jpg — Microscope images collected for the training dataset.
-- https://kunalsk.com/semiconductor2.png — Model evaluation results on the project dataset.
-- https://kunalsk.com/wafer-training-log.png — Training log: losses, precision, recall, and validation metrics.
 
 ### Peripheral Breakout Board
 
@@ -171,5 +172,5 @@ Evidence and media:
 
 - Open-source BLDC motor driver
 
-Project outcomes are reported by the portfolio owner. Design targets, prototypes, simulations, and demonstrated results are distinguished in each project. The wafer detection F1 metric applies to the project dataset; it is not a claim of production or independent validation.
+Project outcomes are reported by the portfolio owner. Design targets, prototypes, simulations, and demonstrated results are distinguished in each project.
 </pre></body></html>

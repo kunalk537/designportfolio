@@ -1,12 +1,14 @@
 {
   "id": "semiconductor",
   "title": "Wafer alignment detection",
-  "summary": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.",
+  "summary": "My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. A YOLOv9c detector that reads Vernier alignment gauges in optical-microscope images and flags layer-to-layer misregistration at every gauge site.",
   "tags": [
     "Computer Vision",
-    "Dataset Creation",
-    "Model Training",
-    "Performance Metric Analysis"
+    "YOLOv9",
+    "PyTorch",
+    "Dataset Engineering",
+    "Data Provenance",
+    "Python"
   ],
   "media": [
     {
@@ -16,27 +18,23 @@
     {
       "src": "/semiconductor1.jpg",
       "caption": "Microscope images collected for the training dataset."
-    },
-    {
-      "src": "/semiconductor2.png",
-      "caption": "Model evaluation results on the project dataset."
-    },
-    {
-      "src": "/wafer-training-log.png",
-      "alt": "YOLO training log showing losses, precision, recall, and validation metrics by epoch",
-      "caption": "Training log: losses, precision, recall, and validation metrics."
     }
   ],
   "paragraphs": [
-    "Reported 0.95 F1 on the project dataset for YOLOv9 wafer-misalignment detection.",
-    "I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.",
-    "Worked with an uneven image dataset and evaluated precision and recall alongside training losses."
+    "Built a YOLOv9c detector that localizes the nine bar sites in each X/Y Vernier gauge and classifies every site as aligned or misaligned across three mask-layer pairs (M2→M1, M3→M1, M4→M3).",
+    "Recovered and audited all 638 original microscope crops, reconciled 1,375 historical dataset files against the lab’s wafer mapping, and curated 5,728 labeled gauge sites.",
+    "Engineered a leakage-free split that keeps parent photos, X/Y crop pairs and 158 die groups intact, with zero cross-partition overlap by source, photo, die or SHA-256 image hash.",
+    "Ran a blind second-annotator study and adjudicated every flagged label against a written annotation guide, producing a corrected 637-image label set.",
+    "Built a reproducible Ultralytics/CUDA pipeline: offline augmentation, validation-only checkpoint and threshold selection, and GPU latency benchmarking."
   ],
-  "outcome": "I collected and labeled 560 microscope images, then trained YOLOv9 across 30+ iterations and 6,000+ total epochs.",
+  "outcome": "Built a YOLOv9c detector that localizes the nine bar sites in each X/Y Vernier gauge and classifies every site as aligned or misaligned across three mask-layer pairs (M2→M1, M3→M1, M4→M3).",
   "category": "Computer vision",
   "order": 4,
   "highlights": [
-    "Worked with an uneven image dataset and evaluated precision and recall alongside training losses."
+    "Recovered and audited all 638 original microscope crops, reconciled 1,375 historical dataset files against the lab’s wafer mapping, and curated 5,728 labeled gauge sites.",
+    "Engineered a leakage-free split that keeps parent photos, X/Y crop pairs and 158 die groups intact, with zero cross-partition overlap by source, photo, die or SHA-256 image hash.",
+    "Ran a blind second-annotator study and adjudicated every flagged label against a written annotation guide, producing a corrected 637-image label set.",
+    "Built a reproducible Ultralytics/CUDA pipeline: offline augmentation, validation-only checkpoint and threshold selection, and GPU latency benchmarking."
   ],
   "stage": "Accepted for publication"
 }
