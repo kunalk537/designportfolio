@@ -8,7 +8,7 @@ export const escapeHtml = value => String(value).replaceAll('&','&amp;').replace
 const absolute = path => new URL(path,origin).href
 const optimized = path => path.replace(/^\//,'/optimized/').replace(/\.(png|jpe?g)$/i,'.webp')
 const personId = `${origin}/#kunal-kaushik`
-const person = { '@type':'Person', '@id':personId, name:profile.name, givenName:'Kunal', familyName:'Kaushik', url:`${origin}/`, image:absolute(optimized(profile.portrait)), description:'Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.', jobTitle:'Electrical engineering student', affiliation:{'@type':'CollegeOrUniversity',name:profile.education.school,url:'https://illinois.edu/'}, email:`mailto:${profile.links.email}`, sameAs:[profile.links.github,profile.links.linkedin], knowsAbout:['Electrical engineering','Embedded systems','PCB design','CAN bus','Motor control','Robotics','Computer vision'] }
+export const person = { '@type':'Person', '@id':personId, name:profile.name, givenName:'Kunal', familyName:'Kaushik', url:`${origin}/`, image:absolute(optimized(profile.portrait)), description:'Electrical engineering student at the University of Illinois Urbana-Champaign, with a computer science minor, building embedded electronics, custom PCBs, and robotic systems.', jobTitle:'Electrical engineering student', affiliation:{'@type':'CollegeOrUniversity',name:profile.education.school,url:'https://illinois.edu/'}, email:`mailto:${profile.links.email}`, sameAs:[profile.links.github,profile.links.linkedin], knowsAbout:['Electrical engineering','Embedded systems','PCB design','CAN bus','Motor control','Robotics','Computer vision'] }
 const website = {'@type':'WebSite','@id':`${origin}/#website`,url:`${origin}/`,name:profile.name,inLanguage:'en',publisher:{'@id':personId}}
 const work = p => ({'@type':'CreativeWork','@id':`${origin}/projects/${p.id}/#project`,url:`${origin}/projects/${p.id}/`,name:p.title,description:[p.summary,p.outcome].filter(Boolean).join(' '),creator:{'@id':personId},inLanguage:'en',about:p.tags.map(name=>({'@type':'Thing',name})),image:p.media.map(m=>typeof m==='string'?{src:m}:m).map(m=>m.poster||(!/\.(mp4|webm)$/i.test(m.src)?m.src:null)).filter(Boolean).map(src=>absolute(optimized(src))),isPartOf:{'@id':`${origin}/#profile`}})
 export const metadata = {}
@@ -27,6 +27,7 @@ export function renderHead(page){return `<meta charset="UTF-8" />
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="alternate" type="text/plain" href="${origin}/llms-full.txt" title="Engineering portfolio in plain text" />
+<link rel="alternate" type="text/html" href="${origin}/ai/" title="Text-only portfolio for AI assistants and readers" />
 <meta property="og:site_name" content="kunal kaushik" />
 <meta property="og:title" content="${escapeHtml(page.title)}" />
 <meta property="og:description" content="${escapeHtml(page.description)}" />

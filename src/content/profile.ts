@@ -1,13 +1,14 @@
 export const profile = {
   name: 'kunal kaushik',
   // Portrait framing is controlled in index.css.
-  portrait: '/portrait-chest-up.jpg' as string,
+  portrait: '/portrait-sweater.jpg' as string,
   // Add a sentence about hobbies or life outside engineering here.
   personalNote: '' as string,
   age: 18,
   book: {
-    title: 'Steve Jobs',
-    author: 'Walter Isaacson',
+    title: 'The Idea Factory',
+    author: 'Jon Gertner',
+    href: 'https://www.amazon.com/dp/B005GSZIWG',
   },
   song: {
     title: 'Where Is Gone?',
@@ -43,6 +44,7 @@ export const profile = {
     email: 'kunalkaushik537@gmail.com',
     emailHref:
       'https://mail.google.com/mail/?view=cm&fs=1&to=kunalkaushik537%40gmail.com&su=Hello%20from%20your%20portfolio',
+    goodreads: 'https://www.goodreads.com/user/show/193429407-kunal-kaushik',
     github: 'https://github.com/kunalk537',
     twitter: 'https://x.com/kunalsk_',
     linkedin: 'https://www.linkedin.com/in/kunalkaushik537',

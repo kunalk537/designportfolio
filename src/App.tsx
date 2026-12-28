@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom'
 import { profile } from './content/profile'
 import searchMetadata from './content/search-metadata.json'
 import { projects, type MediaInput, type Project } from './content/projects'
+import { BookTrail } from './ui/BookTrail'
 import './notebook.css'
 
 function HeadingReveal({ children }: { children: string; variant?: 'name' | 'title' }) {
@@ -121,7 +122,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const cover = project.media.length ? normalize(project.media[0]) : null
   return <article className={`project-entry project-${project.id}${upcoming ? ' is-upcoming' : ''}`} id={`title-${project.id}`} aria-labelledby={`heading-${project.id}`}>
     <a className="project-entry-link" href={`/projects/${project.id}/`}>
-      {upcoming ? <figure className="project-figure"><div className="entry-media coming-soon-preview"><span>coming soon</span></div></figure> : cover && <figure className="project-figure"><div className="entry-media"><img className="cover-image" src={cover.video ? cover.poster : cover.src} alt={cover.alt ?? project.title} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /><span className="entry-link-label" aria-hidden="true">click here</span></div>{project.id === 'semiconductor' && <span className="publication-sticker">published</span>}</figure>}
+      {upcoming ? <figure className="project-figure"><div className="entry-media coming-soon-preview"><span>coming soon</span></div></figure> : cover && <figure className="project-figure"><div className="entry-media"><img className="cover-image" src={cover.video ? cover.poster : cover.src} alt={cover.alt ?? project.title} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /></div>{project.id === 'semiconductor' && <span className="publication-sticker">accepted</span>}</figure>}
       <div className="entry-copy">
         <h3 id={`heading-${project.id}`}>{project.title}</h3>
       </div>
@@ -132,6 +133,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
 function SocialLinks() {
   return <div className="social-links" aria-label="Contact and profiles">
+    <a className="icon-link goodreads-link" href={profile.links.goodreads} target="_blank" rel="noreferrer" aria-label="kunal kaushik on Goodreads"><svg viewBox="-1.5 -1.5 27 27" fill="currentColor" aria-hidden="true"><path d="M17.346.026c.422-.083.859.037 1.179.325.346.284.55.705.557 1.153-.023.457-.247.88-.612 1.156l-2.182 1.748a.601.601 0 0 0-.255.43.52.52 0 0 0 .11.424 5.886 5.886 0 0 1 .832 6.58c-1.394 2.79-4.503 3.99-7.501 2.927a.792.792 0 0 0-.499-.01c-.224.07-.303.18-.453.383l-.014.02-.941 1.254s-.792.985.457.935c3.027-.119 3.817-.119 5.439-.01 2.641.18 3.806 1.903 3.806 3.275 0 1.623-1.036 3.383-3.809 3.383a117.46 117.46 0 0 0-5.517-.03c-.31.005-.597.013-.835.02-.228.006-.41.011-.52.011-.712 0-1.648-.186-1.66-1.068-.008-.729.624-1.12 1.11-1.172.43-.045.815.007 1.24.064.252.034.518.07.815.088.185.011.366.025.552.038.53.038 1.102.08 1.926.087.427.005.759.01 1.025.015.695.012.941.016 1.28-.015 1.248-.112 1.832-.61 1.832-1.376 0-.805-.584-1.264-1.698-1.414-1.564-.213-2.33-.163-3.72-.074a87.66 87.66 0 0 1-1.669.095c-.608.029-2.449.026-2.682-1.492-.053-.416-.073-1.116.807-2.325l.75-1.003c.36-.49.582-.898.053-1.559 0 0-.39-.468-.52-.638-1.215-1.587-1.512-4.08-.448-6.114 1.577-3.011 5.4-4.26 8.37-2.581.253.143.438.203.655.163.201-.032.27-.167.363-.344.02-.04.042-.082.067-.126.004-.01.241-.465.535-1.028l.734-1.41a1.493 1.493 0 0 1 1.041-.785ZM9.193 13.243c1.854.903 3.912.208 5.254-2.47 1.352-2.699.827-5.11-1.041-6.023C10.918 3.537 8.81 5.831 8.017 7.41c-1.355 2.698-.717 4.886 1.147 5.818Z" /></svg><span className="icon-tooltip" aria-hidden="true">Goodreads</span></a>
     <a className="icon-link" href={profile.links.emailHref} aria-label="Email kunal kaushik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m3 6 9 7 9-7" /></svg><span className="icon-tooltip" aria-hidden="true">Email</span></a>
     <a className="icon-link" href={profile.links.github} target="_blank" rel="noreferrer" aria-label="kunal kaushik on GitHub"><svg viewBox="0 0 19 19" aria-hidden="true"><use href="/icons.svg#github-icon" /></svg><span className="icon-tooltip" aria-hidden="true">GitHub</span></a>
     <a className="icon-link" href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="kunal kaushik on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5 8A1.75 1.75 0 1 0 5.5 4.5 1.75 1.75 0 0 0 5.5 8ZM4 10h3v10H4zm5.5 0h2.9v1.4c.6-1 1.6-1.7 3.2-1.7 3.1 0 3.9 2 3.9 4.6V20h-3v-5c0-1.4-.1-2.6-1.7-2.6s-2.3 1-2.3 2.6v5h-3z" /></svg><span className="icon-tooltip" aria-hidden="true">LinkedIn</span></a>
@@ -151,7 +153,7 @@ function ProjectPage({ project }: { project: Project }) {
       {project.highlights && <ul className="highlights">{project.highlights.map(item => <li key={item}><MaterialText>{item}</MaterialText></li>)}</ul>}<p className="tools">{project.tags.join(' · ')}</p>
       {project.links?.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>
     </div>
-    <nav className="project-nav bottom-nav" aria-label="More projects"><a href={`/#title-${project.id}`}>← All projects</a>{next && <a href={`/projects/${next.id}/`}>Next: {next.title} →</a>}</nav>
+    <nav className="project-nav bottom-nav" aria-label="More projects"><a href={`/#title-${project.id}`}>← All projects</a>{next && <a href={`/projects/${next.id}/`}>Next: <span className="project-title">{next.title}</span> →</a>}</nav>
   </main>
 }
 
@@ -221,7 +223,7 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
   if (route !== '/') return <main className="page project-page"><a href="/">← Back to projects</a><h1>Project not found</h1></main>
   return <>
     <a className="skip-link" href="#work">Skip to projects</a>
-    <main className="page"><BackgroundDrawings />
+    <main className="page"><BackgroundDrawings /><BookTrail />
       <nav className="site-nav" aria-label="Main navigation">
         <a className="wordmark" href="/" aria-label="kunal kaushik home">k<span>k</span></a>
         <SocialLinks />
@@ -230,11 +232,12 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
         <div className="intro-copy">
           <h1 className="name-writing">{profile.name}</h1>
           <ul className="intro-facts">
-            <li><strong>electrical engineering</strong> student at the <strong>university of illinois urbana-champaign</strong></li>
-            <li>building <strong>robots, embedded systems, and computer vision tools</strong></li>
-            <li>b.s. electrical engineering, <strong>computer science minor</strong> · {profile.education.period}</li>
-            <li><strong>venus traversal</strong> robots at the novel mobile robotics laboratory</li>
-            <li>reading <strong>{profile.book.title.toLowerCase()}</strong> by {profile.book.author.toLowerCase()}</li>
+            <li><strong>electrical engineering</strong> student at the <a href="https://ece.illinois.edu/" target="_blank" rel="noreferrer"><strong>university of illinois urbana-champaign</strong></a></li>
+            <li>building <strong>venus traversal robots</strong> at the <a href="https://publish.illinois.edu/novelmobilerobotslab/" target="_blank" rel="noreferrer"><strong>novel mobile robotics laboratory</strong></a></li>
+            <li>worked on robots from a <strong>self-balancing humanoid</strong> to an <strong>ftc competition bot</strong></li>
+            <li>designing <strong>custom pcbs</strong> for robots, wearables, and electric race cars</li>
+            <li><strong>computer vision</strong> research on semiconductor wafers, accepted in <a href="https://www.springer.com/journal/170" target="_blank" rel="noreferrer"><strong>ijamt</strong></a></li>
+            <li><span className="book-fact">currently reading <a href={profile.book.href} target="_blank" rel="noreferrer"><strong>{profile.book.title.toLowerCase()}</strong></a> by {profile.book.author.toLowerCase()}</span></li>
           </ul>
         </div>
         <figure className="portrait"><img src={displayImage(profile.portrait)} alt={profile.name} fetchPriority="high" decoding="async" /></figure>
@@ -242,7 +245,7 @@ export default function App({ pathname = typeof window === 'undefined' ? '/' : w
       <section id="work" aria-label="Projects">
         <div className="project-list">{[...published, ...projects.filter(project => project.status === 'coming-soon')].map((project,index) => <ProjectCard key={project.id} project={project} index={index} />)}</div>
       </section>
-      <footer><div className="footer-bottom"><span>© {new Date().getFullYear()} {profile.name}</span></div></footer>
+      <footer><div className="footer-bottom"><a className="text-version-link" href="/ai/">llm text portfolio</a><span>© {new Date().getFullYear()} {profile.name}</span></div></footer>
     </main>
   </>
 }
