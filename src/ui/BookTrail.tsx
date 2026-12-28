@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { clearTrail } from './clearTrail'
 import { flourish, type Point } from './flourish'
 
 /** Faint background arrow wandering from the "currently reading" line up to the Goodreads icon. */
@@ -18,6 +19,7 @@ export function BookTrail() {
       const start: Point = [text.right - origin.left + 10, (text.top + text.bottom) / 2 - origin.top + 1]
       const end: Point = [(goal.left + goal.right) / 2 - origin.left, goal.bottom - origin.top + 4]
       const samples = flourish(start, end)
+      clearTrail(page, samples)
       const at = ([x, y]: Point) => `${x.toFixed(1)} ${y.toFixed(1)}`
       const tip = samples[samples.length - 1]
       const back = samples[samples.length - 12]
