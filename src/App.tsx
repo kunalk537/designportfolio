@@ -21,19 +21,10 @@ const imageDrawings = [
     { src: '/wireframe-pcb-source.png', width: 1024, height: 687, viewBox: '690 20 330 660' },
 ]
 
-const equations = ['F = ma', 'V = IR', 'τ = Iα', '∇ · B = 0', 'E = ½mv²', 'P = IV', 'Q = CV', 'v = fλ', 'p = mv', 'ω = 2πf', 'E = mc²', 'PV = nRT', 'f = 1/T', 'a² + b² = c²', 'ΔV = IR', 'W = Fd']
-
-function Equation({ index, className = '' }: { index: number; className?: string }) {
-  return <span className={`equation ${className}`} aria-hidden="true" style={{ '--equation-phase': `${-(index * 1.37 + 3)}s`, '--equation-x': `${3 + (index * 37) % 86}%`, '--equation-y': `${4 + (index * 29) % 91}%` } as CSSProperties}>
-    {equations[index % equations.length].split(' ').map((token, part) => <span className="equation-token" key={part} style={{ '--token': part } as CSSProperties}>{token}</span>)}
-  </span>
-}
-
 function BackgroundDrawings() {
   return <div className="engineering-background" aria-hidden="true">
     <svg className="wireframe-defs" width="0" height="0" focusable="false"><defs><filter id="wireframe-ink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.46  0 0 0 0 0.325  0 0 0 0 0.65  4 -8 4 0 0" /></filter></defs></svg>
     {imageDrawings.map((drawing, index) => <svg className={`drawing-image drawing-image-${index + 1}`} key={drawing.viewBox} viewBox={drawing.viewBox} overflow="hidden" focusable="false"><image href={drawing.src} x="0" y="0" width={drawing.width} height={drawing.height} filter="url(#wireframe-ink)" /></svg>)}
-    {Array.from({ length: equations.length }, (_, index) => <Equation key={index} index={index} className="equation-scattered" />)}
   </div>
 }
 
@@ -127,7 +118,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <h3 id={`heading-${project.id}`}>{project.title}</h3>
       </div>
     </a>
-    <Equation index={index + 3} className="equation-project" />
   </article>
 }
 

@@ -9,14 +9,14 @@ const REACH = 640
 const overlaps = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
 const shifted = (box: Box, x: number, y: number): Box => ({ left: box.left + x, top: box.top + y, right: box.right + x, bottom: box.bottom + y })
 
-/** Nudges background sketches and equations to the nearest spot the arrow doesn't pass through. */
+/** Nudges background sketches to the nearest spot the arrow doesn't pass through. */
 export function clearTrail(page: Element, trail: Point[]) {
   const origin = page.getBoundingClientRect()
   const measure = (element: Element): Box => {
     const box = element.getBoundingClientRect()
     return { left: box.left - origin.left, top: box.top - origin.top, right: box.right - origin.left, bottom: box.bottom - origin.top }
   }
-  const items = [...page.querySelectorAll<HTMLElement | SVGElement>('.engineering-background>.drawing-image,.engineering-background>.equation')]
+  const items = [...page.querySelectorAll<SVGElement>('.engineering-background>.drawing-image')]
   items.forEach(item => { item.style.translate = '' })
   const boxes = items.map(measure)
   const solid = [...page.querySelectorAll('.portrait,.social-links')].map(measure)

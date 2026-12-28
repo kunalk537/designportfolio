@@ -43,11 +43,11 @@
 .media-frame{height:520px;min-height:520px;display:flex;align-items:center;justify-content:center;overflow:visible;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}.gallery-visual{height:100%;width:100%;display:flex;align-items:center;justify-content:center}.gallery-slide,.media-transition{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;animation:media-arrival .2s ease both}.gallery-slide>img,.gallery-slide>video,.media-transition>img,.media-transition>video,.gallery-visual>img,.gallery-visual>video{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border:1px solid #d8cfdf;box-shadow:0 2px 5px #302c3910;background:transparent}.gallery.is-pending .gallery-visual{opacity:.65}.gallery-visual{transition:opacity .14s}@keyframes media-arrival{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
 /* Larger reference drawings form a loose composition behind the photographs. */
 .drawing-image-1{top:28%;left:44%;right:auto;width:360px;transform:rotate(-12deg)}.drawing-image-2{top:46%;right:-2%;left:auto;width:300px;transform:rotate(9deg)}.drawing-image-3{top:65%;left:4%;right:auto;width:300px;transform:rotate(-8deg)}.drawing-image-4{top:78%;left:28%;right:auto;width:250px;transform:rotate(7deg)}.drawing-image-5{top:8%;right:-5%;left:auto;width:250px;transform:rotate(-5deg)}
-.equation{position:absolute;display:block;width:220px;height:auto;overflow:visible;opacity:.24;pointer-events:none;fill:none;stroke:var(--accent);stroke-width:.5}.equation-stroke{font-family:Arial,Helvetica,sans-serif;font-size:24px;fill:#7653a61a;stroke:var(--accent);stroke-width:.45;stroke-dasharray:400;stroke-dashoffset:400;animation:equation-write 17s ease-in-out infinite}.equation-1{top:23%;left:10%;transform:rotate(-7deg)}.equation-2{top:41%;left:48%;transform:rotate(8deg)}.equation-3{top:60%;right:3%;transform:rotate(-5deg)}.equation-4{top:77%;left:7%;transform:rotate(6deg)}.equation-5{top:94%;right:5%;transform:rotate(-8deg)}.equation-2 .equation-stroke{animation-delay:-4s}.equation-3 .equation-stroke{animation-delay:-8s}.equation-4 .equation-stroke{animation-delay:-11s}.equation-5 .equation-stroke{animation-delay:-14s}@keyframes equation-write{0%{stroke-dashoffset:400;opacity:.2;fill:transparent}45%,75%{stroke-dashoffset:0;opacity:1;fill:#7653a638}100%{stroke-dashoffset:0;opacity:.25;fill:transparent}}
+
 @media(max-width:1050px){.intro{grid-template-columns:minmax(0,1fr) 250px;gap:38px}.portrait{margin:0;min-height:330px}.media-frame{height:470px;min-height:470px}}
-@media(max-width:700px){.intro{grid-template-columns:minmax(0,1fr) 150px;gap:26px;align-items:center}.portrait{grid-column:2;grid-row:1;min-height:190px;height:190px;align-self:center}.portrait img{border-width:4px}.intro h1{grid-column:1;grid-row:1}.intro-facts{grid-column:1/-1;grid-row:2}.project-entry-link,.is-upcoming .project-entry-link{padding:6px 6px 10px}.entry-copy,.is-upcoming .entry-copy{padding:11px 3px 0}.entry-copy h3{font-size:15px}.media-frame{height:430px;min-height:430px}.drawing-image-1{top:26%;left:-30px;right:auto;width:200px}.drawing-image-2{top:42%;right:-40px;left:auto;width:190px}.drawing-image-3{top:58%;left:-38px;right:auto;width:200px}.drawing-image-4{top:73%;right:-40px;left:auto;width:180px}.drawing-image-5{top:87%;left:-45px;right:auto;width:180px}.equation{width:155px}.equation-1{top:21%;left:46%}.equation-2{top:39%;left:0}.equation-3{top:56%;right:0}.equation-4{top:71%;left:0}.equation-5{top:92%;right:0}}
+@media(max-width:700px){.intro{grid-template-columns:minmax(0,1fr) 150px;gap:26px;align-items:center}.portrait{grid-column:2;grid-row:1;min-height:190px;height:190px;align-self:center}.portrait img{border-width:4px}.intro h1{grid-column:1;grid-row:1}.intro-facts{grid-column:1/-1;grid-row:2}.project-entry-link,.is-upcoming .project-entry-link{padding:6px 6px 10px}.entry-copy,.is-upcoming .entry-copy{padding:11px 3px 0}.entry-copy h3{font-size:15px}.media-frame{height:430px;min-height:430px}.drawing-image-1{top:26%;left:-30px;right:auto;width:200px}.drawing-image-2{top:42%;right:-40px;left:auto;width:190px}.drawing-image-3{top:58%;left:-38px;right:auto;width:200px}.drawing-image-4{top:73%;right:-40px;left:auto;width:180px}.drawing-image-5{top:87%;left:-45px;right:auto;width:180px}}
 @media(max-width:480px){.intro{grid-template-columns:minmax(0,1fr) 120px;gap:24px 16px}.portrait{height:160px;min-height:160px}.entry-copy h3{font-size:17px}.media-frame{height:380px;min-height:380px}.gallery-slide>img,.gallery-slide>video,.media-transition>img,.media-transition>video{max-height:380px}}
-@media(prefers-reduced-motion:reduce){.intro .name-writing{animation:none!important;clip-path:none}.project-entry-link{transition:none}.gallery-slide,.media-transition,.equation-stroke{animation:none!important}.equation-stroke{stroke-dashoffset:0;fill:#7653a638;opacity:1}}
+@media(prefers-reduced-motion:reduce){.intro .name-writing{animation:none!important;clip-path:none}.project-entry-link{transition:none}.gallery-slide,.media-transition{animation:none!important}}
 .project-entry-link:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 /* Keep the larger reference sheets inside the paper, not cropped at its edges. */
 .drawing-image-2{left:63%;right:auto;top:48%}.drawing-image-3{left:12%;right:auto;top:66%}.drawing-image-4{left:31%;right:auto;top:81%}.drawing-image-5{left:55%;right:auto;top:5%}
@@ -64,34 +64,17 @@
 @media(max-width:1050px){.drawing-image-2,.drawing-image-4{width:65px}.drawing-image-1{left:49%;top:3%;width:120px}.drawing-image-3{left:40%;width:95px}.drawing-image-5{right:2%;width:90px}}
 @media(max-width:700px){.drawing-image{opacity:.1}.drawing-image-1{left:auto;right:2%;top:20%;width:95px}.drawing-image-2{left:0;right:auto;top:38%;width:65px}.drawing-image-3{left:auto;right:0;top:55%;width:85px}.drawing-image-4{left:0;right:auto;top:72%;width:65px}.drawing-image-5{left:auto;right:1%;top:89%;width:65px}}
 
-/* Equations sit in existing margins and row gaps, with each term written in turn. */
-.equation{width:auto;height:auto;display:flex;gap:.25em;align-items:baseline;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:400;line-height:1.25;color:var(--accent);opacity:.38;fill:initial;stroke:none;transform:rotate(-7deg)}
-.equation-token{display:inline-block;clip-path:inset(0);animation:equation-token-write 14s linear infinite;animation-delay:calc(var(--equation-phase) + var(--token)*.22s)}
-@keyframes equation-token-write{0%,3%{clip-path:inset(0 100% 0 0);opacity:.35}12%,84%{clip-path:inset(0);opacity:1}94%,100%{clip-path:inset(0);opacity:.25}}
-.equation-margin{left:1%;right:auto;top:5%;font-size:clamp(12px,1.15vw,18px)}
-.equation-margin:nth-of-type(even){left:auto;right:1%;transform:rotate(7deg)}
-.equation-1,.equation-2{top:7%}.equation-3,.equation-4{top:19%}.equation-5,.equation-6{top:31%}.equation-7,.equation-8{top:43%}.equation-9,.equation-10{top:55%}.equation-11,.equation-12{top:67%}.equation-13,.equation-14{top:79%}.equation-15,.equation-16{top:92%}
 .project-list{column-gap:clamp(40px,5vw,84px)}
 .project-entry{width:90%;max-width:310px;justify-self:center}
-.equation-project{top:calc(100% + 13px);left:auto;right:8%;font-size:15px;transform:rotate(5deg);opacity:.4}
-.project-entry:nth-child(even) .equation-project{right:auto;left:8%;transform:rotate(-5deg)}
+
 .intro-facts strong{display:inline-block;transform-origin:center;transition:transform .18s ease,color .18s ease}
 .intro-facts strong:hover,.intro-facts a:focus-visible strong{transform:scale(1.035);color:#5b348b}
 .intro-facts a strong{transform-origin:left center}
 .intro-facts a:hover,.intro-facts a:hover strong,.intro-facts a:focus-visible strong{color:#1f5fbf;text-decoration-color:currentColor}
-@media(max-width:1050px){.equation-margin{font-size:12px;left:.7%}.equation-margin:nth-of-type(even){right:.7%}.project-list{column-gap:36px}.project-entry{width:86%}}
-@media(max-width:700px){.equation-margin{font-size:11px;writing-mode:vertical-rl;transform:rotate(0);gap:.18em;left:5px}.equation-margin:nth-of-type(even){right:5px;transform:rotate(180deg)}.project-list{column-gap:25px}.project-entry{width:90%}.equation-project{font-size:13px;top:calc(100% + 11px)}}
-@media(max-width:480px){.project-entry{width:88%;max-width:290px}.equation-margin{font-size:12px}.equation-project{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.equation-token{animation:none!important;clip-path:none;opacity:1}.intro-facts strong{transition:none}.intro-facts strong:hover,.intro-facts a:focus-visible strong{transform:none}}
-
-/* Loose notes cover the whole sheet, including beneath foreground content. */
-.equation-scattered{left:var(--equation-x);top:var(--equation-y);right:auto;width:auto;font-size:clamp(13px,1.2vw,18px);opacity:.22;writing-mode:horizontal-tb;transform:rotate(-8deg)}
-.equation-scattered:nth-of-type(even){transform:rotate(7deg)}
-.equation-token{animation-duration:3.6s;animation-delay:calc(var(--equation-phase) + var(--token)*.2s)}
-@keyframes equation-token-write{0%{clip-path:inset(0 100% 0 0);opacity:.65}86%,89%{clip-path:inset(0);opacity:1}98%,100%{clip-path:inset(0 100% 0 0);opacity:.65}}
-.equation-project{opacity:.25}
-@media(max-width:700px){.equation-scattered{font-size:13px;opacity:.19}}
-@media(prefers-reduced-motion:reduce){.equation-token{animation:none!important;clip-path:none;opacity:1}}
+@media(max-width:1050px){.project-list{column-gap:36px}.project-entry{width:86%}}
+@media(max-width:700px){.project-list{column-gap:25px}.project-entry{width:90%}}
+@media(max-width:480px){.project-entry{width:88%;max-width:290px}}
+@media(prefers-reduced-motion:reduce){.intro-facts strong{transition:none}.intro-facts strong:hover,.intro-facts a:focus-visible strong{transform:none}}
 
 /* Preserve the full concept assembly inside its project card. */
 .project-ftc-concept .entry-media{background:#2e3440}.project-ftc-concept .cover-image{object-fit:contain}
