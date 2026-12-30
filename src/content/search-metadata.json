@@ -97,7 +97,7 @@
           "@id": "https://kunalsk.com/projects/nmbl/#project",
           "url": "https://kunalsk.com/projects/nmbl/",
           "name": "NASA CANVAS",
-          "description": "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback. Cut structural mass from about 540 g to 160 g with a wireframe chassis and lightweight motor mounts.",
+          "description": "A propeller-driven rolling robot for Venus traversal research. Cut chassis mass from about 540 g to 160 g and motor count from 12 to 8.",
           "creator": {
             "@id": "https://kunalsk.com/#kunal-kaushik"
           },
@@ -122,8 +122,6 @@
           ],
           "image": [
             "https://kunalsk.com/optimized/canvas-prototype.webp",
-            "https://kunalsk.com/optimized/canvas-assembly.webp",
-            "https://kunalsk.com/optimized/canvas-section.webp",
             "https://kunalsk.com/optimized/canvas-demo-1.webp",
             "https://kunalsk.com/optimized/canvas-demo-2.webp"
           ],
@@ -422,7 +420,7 @@
   },
   "/projects/nmbl/": {
     "title": "NASA CANVAS | kunal kaushik — Electrical Engineering",
-    "description": "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback.",
+    "description": "A propeller-driven rolling robot for Venus traversal research.",
     "canonical": "https://kunalsk.com/projects/nmbl/",
     "image": "https://kunalsk.com/optimized/canvas-prototype.webp",
     "imageAlt": "NASA CANVAS",
@@ -474,7 +472,7 @@
           "@id": "https://kunalsk.com/projects/nmbl/#webpage",
           "url": "https://kunalsk.com/projects/nmbl/",
           "name": "NASA CANVAS",
-          "description": "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback.",
+          "description": "A propeller-driven rolling robot for Venus traversal research.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://kunalsk.com/#website"
@@ -491,7 +489,7 @@
           "@id": "https://kunalsk.com/projects/nmbl/#project",
           "url": "https://kunalsk.com/projects/nmbl/",
           "name": "NASA CANVAS",
-          "description": "A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback. Cut structural mass from about 540 g to 160 g with a wireframe chassis and lightweight motor mounts.",
+          "description": "A propeller-driven rolling robot for Venus traversal research. Cut chassis mass from about 540 g to 160 g and motor count from 12 to 8.",
           "creator": {
             "@id": "https://kunalsk.com/#kunal-kaushik"
           },
@@ -516,8 +514,6 @@
           ],
           "image": [
             "https://kunalsk.com/optimized/canvas-prototype.webp",
-            "https://kunalsk.com/optimized/canvas-assembly.webp",
-            "https://kunalsk.com/optimized/canvas-section.webp",
             "https://kunalsk.com/optimized/canvas-demo-1.webp",
             "https://kunalsk.com/optimized/canvas-demo-2.webp"
           ],

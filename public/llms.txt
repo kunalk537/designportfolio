@@ -11,7 +11,7 @@ GitHub: https://github.com/kunalk537
 
 ## Published project pages
 
-- [NASA CANVAS](https://kunalsk.com/projects/nmbl/): A propeller-driven rolling robot for Venus traversal research, combining a lightweight chassis, embedded motor control, and IMU feedback.
+- [NASA CANVAS](https://kunalsk.com/projects/nmbl/): A propeller-driven rolling robot for Venus traversal research.
 - [Self-balancing humanoid](https://kunalsk.com/projects/nova/): Demonstrated repeatable balancing on a single-wheel inverted-pendulum prototype.
 - [FTC competition robot](https://kunalsk.com/projects/riftrobotics/): Integrated 7 motors and 12 servos; restored a failed Control Hub and addressed servo voltage droop.
 - [Wafer alignment detection](https://kunalsk.com/projects/semiconductor/): My paper, “Error Detection in Wafer Layer Alignments Using Convolutional Neural Network for Semiconductor Manufacturing Quality Control”, has been accepted for publication in The International Journal of Advanced Manufacturing Technology. A YOLOv9c detector that reads Vernier alignment gauges in optical-microscope images and flags layer-to-layer misregistration at every gauge site.
